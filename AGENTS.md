@@ -93,7 +93,18 @@ curl -sk https://demo.ha-cloud.es:8443/api/alexa/smart_home -X POST \
 
 ## Pendientes (estado 27-nov-2026)
 
-- ⏳ Amazon: `ff2Z5nXv` FAILED 26-nov por dos bugs en authorize.php —
+- ⏳ Amazon: `Qd3DwiLD` FAILED 2-dic — **3er fallo, causa raíz definitiva**:
+  la CSP global `form-action 'self'` (public/.htaccess de ha-cloud.es)
+  bloqueaba el 302 del submit hacia `layla.amazon.com` — desde CSP2
+  form-action cubre la cadena de redirects del form. El webview de Alexa
+  rechazaba la navegación ("nothing happens"), Amazon nunca recibía el
+  code → /oauth/token con ~120 codes sin canjear (used=0). Fix
+  ha-cloud.es `8ddb721` (override form-action solo en authorize.php con
+  los 4 hosts de Amazon) + verificado A/B en Chrome real (playwright):
+  antes bloqueado, después navega y Amazon procesa el code.
+  **Reenviada 2-dic ~17:52 UTC** (publicationStatus=CERTIFICATION).
+- Historial certs: `RErhjFEa` FAILED 24-nov (credenciales→instrucciones
+  demo) · `ff2Z5nXv` FAILED 26-nov por dos bugs en authorize.php —
   (a) el rate-limit `oauth:<ip>` compartía bucket entre testers de Amazon
   (misma IP de salida → "Demasiados intentos" que nunca caducaba) y
   (b) credenciales manuales sin `:8443` llegaban al HA de producción.
