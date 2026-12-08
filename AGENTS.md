@@ -117,10 +117,12 @@ curl -sk https://demo.ha-cloud.es:8443/api/alexa/smart_home -X POST \
   demo vive ahora solo en `config.php` del Plesk (`demo_ha_token`).
 - ⏳ HACS catálogo: PR `hacs/default#15025` OPEN. Rondas resueltas en
   v0.1.8 (require_admin, usuario sistema dedicado, view en async_setup,
-  endpoint event gateway + POST proactivos). **ÚNICO bloqueo restante
-  (frenck, 28-nov): la skill tiene que estar LIVE en Amazon** — cuando
-  Amazon publique: quitar la nota de estado del README (blockquote
-  "> **Estado**: ..."), nueva release, re-request review. Amazon
+  endpoint event gateway + POST proactivos). **La skill paso certificacion Amazon el 8-dic-2026
+  (email 'is now live', 4to intento tras fix CSP form-action 8ddb721).**
+  Playbook ejecutado: nota del README quitada + nombre correcto de la
+  skill en paso 1 ("HassDNS Cloud para Home Assistant") + v0.1.9 +
+  release + comentario re-request a frenck (issuecomment-7520616690).
+  Pendiente: su full review pass. Amazon
   `Qd3DwiLD` IN_PROGRESS, ETA ~17-dic-2026.
 - Amazon: `Qd3DwiLD` IN_PROGRESS (submit 26-nov 20:53, ETA 17-dic) —
   3er intento tras `RErhjFEa` y `ff2Z5nXv` (FAILED: credenciales, luego
