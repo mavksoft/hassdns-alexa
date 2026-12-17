@@ -115,7 +115,7 @@ curl -sk https://demo.ha-cloud.es:8443/api/alexa/smart_home -X POST \
   **Reenviada 26-nov ~20:52 UTC** (publicationStatus=CERTIFICATION).
 - OJO: `/tmp/at.txt` del Debian se limpió por systemd-tmpfiles — el LLAT
   demo vive ahora solo en `config.php` del Plesk (`demo_ha_token`).
-- ⏳ HACS catálogo: PR `hacs/default#15025` OPEN. Rondas resueltas en
+- ✅ HACS catálogo: PR `hacs/default#15025` **MERGED 17-dic-2026 22:03 UTC** — integración en el catálogo oficial. Rondas resueltas en
   v0.1.8 (require_admin, usuario sistema dedicado, view en async_setup,
   endpoint event gateway + POST proactivos). **La skill paso certificacion Amazon el 8-dic-2026
   (email 'is now live', 4to intento tras fix CSP form-action 8ddb721).**
