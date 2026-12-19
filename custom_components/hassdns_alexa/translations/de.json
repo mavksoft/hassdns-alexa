@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit HassDNS Alexa verknüpfen",
+        "description": "Gib die **öffentliche HTTPS-URL** dieses Home Assistant ein (zum Beispiel `{example_url}`). Die Integration erstellt automatisch ein sicheres Verknüpfungstoken — du fügst URL + Token auf der {cloud}-Verknüpfungseite ein.",
+        "data": {
+          "url": "Öffentliche URL dieses Home Assistant",
+          "cloud_url": "HassDNS Cloud",
+          "locale": "Alexa-Sprache"
+        }
+      }
+    },
+    "error": {
+      "token_failed": "Das Verknüpfungstoken konnte nicht erstellt werden"
+    },
+    "abort": {
+      "single_instance_allowed": "Es ist nur eine HassDNS-Alexa-Verknüpfung erlaubt"
+    }
+  },
+  "issues": {
+    "native_alexa_yaml": {
+      "title": "Native Alexa-YAML-Konfiguration erkannt",
+      "description": "Deine `configuration.yaml` enthält noch einen `alexa:`-Abschnitt mit `smart_home`. Solange er existiert, kontrolliert die native Integration den Alexa-Endpunkt und **dieses Panel kontrolliert nicht, was Alexa sieht**. Es wurde nichts importiert, da das Panel bereits eine eigene Auswahl hat.\n\nUm die Migration abzuschließen:\n1. Lösche oder kommentiere den `alexa:`-Abschnitt in der `configuration.yaml` aus (bei `!include` kann die eingebundene Datei als Backup liegen bleiben — ohne Include tut sie nichts).\n2. Starte Home Assistant neu.\n\nBis dahin funktioniert die Sprachsteuerung über das YAML genau wie vorher — nichts geht kaputt."
+    },
+    "native_alexa_yaml_imported": {
+      "title": "Native Alexa-YAML erkannt — Migration gestartet",
+      "description": "Deine `configuration.yaml` enthält noch einen `alexa:`-Abschnitt mit `smart_home`. Solange er existiert, kontrolliert die native Integration den Alexa-Endpunkt und **dieses Panel kontrolliert noch nicht, was Alexa sieht**.\n\nAls Startpunkt der Migration wurden **{count} Entitäten**, die der YAML-Filter exponierte, ins Panel importiert — prüfe sie dort.\n\nUm die Migration abzuschließen:\n1. Prüfe die importierten Entitäten im Alexa-Panel.\n2. Lösche oder kommentiere den `alexa:`-Abschnitt in der `configuration.yaml` aus (bei `!include` kann die Datei als Backup liegen bleiben).\n3. Starte Home Assistant neu — die Erkennung liefert weiterhin dieselben Entitäten, nun gesteuert vom Panel.\n\nBis dahin funktioniert die Sprachsteuerung über das YAML genau wie vorher — nichts geht kaputt."
+    }
+  }
+}

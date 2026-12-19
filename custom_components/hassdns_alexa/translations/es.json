@@ -17,5 +17,15 @@
     "abort": {
       "single_instance_allowed": "Solo se permite un enlace HassDNS Alexa"
     }
+  },
+  "issues": {
+    "native_alexa_yaml": {
+      "title": "Configuración nativa de Alexa en YAML detectada",
+      "description": "Tu `configuration.yaml` todavía contiene una sección `alexa:` con `smart_home`. Mientras exista, la integración nativa controla el endpoint de Alexa y **este panel no controla lo que Alexa ve**. No se importó nada porque el panel ya tiene su propia selección.\n\nPara terminar la migración:\n1. Borra o comenta la sección `alexa:` de `configuration.yaml` (si usas `!include`, el archivo incluido puede quedarse como copia — no hace nada sin el include).\n2. Reinicia Home Assistant.\n\nHasta que lo hagas, el control por voz sigue funcionando a través del YAML exactamente como antes — nada se rompe."
+    },
+    "native_alexa_yaml_imported": {
+      "title": "YAML nativo de Alexa detectado — migración iniciada",
+      "description": "Tu `configuration.yaml` todavía contiene una sección `alexa:` con `smart_home`. Mientras exista, la integración nativa controla el endpoint de Alexa y **este panel aún no controla lo que Alexa ve**.\n\nComo punto de partida de la migración, se importaron al panel **{count} entidades** que el filtro del YAML exponía — revísalas ahí.\n\nPara terminar la migración:\n1. Comprueba las entidades importadas en el panel Alexa.\n2. Borra o comenta la sección `alexa:` de `configuration.yaml` (si usas `!include`, el archivo incluido puede quedarse como copia).\n3. Reinicia Home Assistant — el descubrimiento seguirá sirviendo las mismas entidades, ahora controladas por el panel.\n\nHasta que lo hagas, el control por voz sigue funcionando a través del YAML exactamente como antes — nada se rompe."
+    }
   }
 }

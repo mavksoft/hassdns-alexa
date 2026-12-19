@@ -26,3 +26,11 @@ WS_TYPE_ENTITIES = f"{DOMAIN}/entities"
 WS_TYPE_SET_EXPOSE = f"{DOMAIN}/set_expose"
 WS_TYPE_LINK = f"{DOMAIN}/link"
 WS_TYPE_GENERATE_TOKEN = f"{DOMAIN}/generate_token"
+
+# Domains the Alexa Smart Home API understands
+SUPPORTED_DOMAINS = {
+    "alert", "automation", "binary_sensor", "button", "camera", "climate",
+    "cover", "fan", "group", "humidifier", "input_boolean", "input_button",
+    "light", "lock", "media_player", "scene", "script", "sensor",
+    "switch", "vacuum", "water_heater",
+}

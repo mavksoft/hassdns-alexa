@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Collega con HassDNS Alexa",
+        "description": "Indica l'**URL pubblica HTTPS** di questo Home Assistant (ad esempio `{example_url}`). L'integrazione crea automaticamente un token di collegamento sicuro — incollerai URL + token nella pagina di collegamento di {cloud}.",
+        "data": {
+          "url": "URL pubblica di questo Home Assistant",
+          "cloud_url": "Cloud HassDNS",
+          "locale": "Lingua di Alexa"
+        }
+      }
+    },
+    "error": {
+      "token_failed": "Impossibile creare il token di collegamento"
+    },
+    "abort": {
+      "single_instance_allowed": "È consentito un solo collegamento HassDNS Alexa"
+    }
+  },
+  "issues": {
+    "native_alexa_yaml": {
+      "title": "Configurazione Alexa nativa in YAML rilevata",
+      "description": "Il tuo `configuration.yaml` contiene ancora una sezione `alexa:` con `smart_home`. Finché esiste, l'integrazione nativa controlla l'endpoint Alexa e **questo pannello non controlla ciò che Alexa vede**. Non è stato importato nulla perché il pannello ha già una propria selezione.\n\nPer completare la migrazione:\n1. Elimina o commenta la sezione `alexa:` in `configuration.yaml` (se usi `!include`, il file incluso può restare come backup — senza l'include non fa nulla).\n2. Riavvia Home Assistant.\n\nFino ad allora, il controllo vocale continua a funzionare tramite lo YAML esattamente come prima — niente si rompe."
+    },
+    "native_alexa_yaml_imported": {
+      "title": "YAML Alexa nativo rilevato — migrazione avviata",
+      "description": "Il tuo `configuration.yaml` contiene ancora una sezione `alexa:` con `smart_home`. Finché esiste, l'integrazione nativa controlla l'endpoint Alexa e **questo pannello non controlla ancora ciò che Alexa vede**.\n\nCome punto di partenza della migrazione, **{count} entità** esposte dal filtro YAML sono state importate nel pannello — controllale lì.\n\nPer completare la migrazione:\n1. Verifica le entità importate nel pannello Alexa.\n2. Elimina o commenta la sezione `alexa:` in `configuration.yaml` (se usi `!include`, il file può restare come backup).\n3. Riavvia Home Assistant — la scoperta servirà le stesse entità, ora pilotate dal pannello.\n\nFino ad allora, il controllo vocale continua a funzionare tramite lo YAML esattamente come prima — niente si rompe."
+    }
+  }
+}

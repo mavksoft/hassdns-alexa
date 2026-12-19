@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar ao HassDNS Alexa",
+        "description": "Indique o **URL público HTTPS** deste Home Assistant (por exemplo `{example_url}`). A integração cria automaticamente um token de ligação seguro — colará URL + token na página de ligação do {cloud}.",
+        "data": {
+          "url": "URL público deste Home Assistant",
+          "cloud_url": "Cloud HassDNS",
+          "locale": "Idioma do Alexa"
+        }
+      }
+    },
+    "error": {
+      "token_failed": "Não foi possível criar o token de ligação"
+    },
+    "abort": {
+      "single_instance_allowed": "Apenas uma ligação HassDNS Alexa é permitida"
+    }
+  },
+  "issues": {
+    "native_alexa_yaml": {
+      "title": "Configuração nativa do Alexa em YAML detetada",
+      "description": "O seu `configuration.yaml` ainda contém uma secção `alexa:` com `smart_home`. Enquanto existir, a integração nativa controla o endpoint do Alexa e **este painel não controla o que o Alexa vê**. Nada foi importado porque o painel já tem a sua própria seleção.\n\nPara concluir a migração:\n1. Apague ou comente a secção `alexa:` no `configuration.yaml` (se usar `!include`, o ficheiro incluído pode ficar como cópia — não faz nada sem o include).\n2. Reinicie o Home Assistant.\n\nAté lá, o controlo por voz continua a funcionar através do YAML exatamente como antes — nada quebra."
+    },
+    "native_alexa_yaml_imported": {
+      "title": "YAML nativo do Alexa detetado — migração iniciada",
+      "description": "O seu `configuration.yaml` ainda contém uma secção `alexa:` com `smart_home`. Enquanto existir, a integração nativa controla o endpoint do Alexa e **este painel ainda não controla o que o Alexa vê**.\n\nComo ponto de partida da migração, **{count} entidades** expostas pelo filtro do YAML foram importadas para o painel — reveja-as lá.\n\nPara concluir a migração:\n1. Verifique as entidades importadas no painel Alexa.\n2. Apague ou comente a secção `alexa:` no `configuration.yaml` (se usar `!include`, o ficheiro pode ficar como cópia).\n3. Reinicie o Home Assistant — a descoberta continuará a servir as mesmas entidades, agora controladas pelo painel.\n\nAté lá, o controlo por voz continua a funcionar através do YAML exatamente como antes — nada quebra."
+    }
+  }
+}

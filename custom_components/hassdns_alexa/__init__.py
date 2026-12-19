@@ -23,6 +23,7 @@ from homeassistant.helpers import (
 )
 
 from .alexa_config import HassdnsAlexaConfig
+from .migration import async_detect_native_alexa
 from .const import (
     CONF_LINK_RT_ID,
     CONF_LINK_TOKEN,
@@ -34,6 +35,7 @@ from .const import (
     PANEL_URL_PATH,
     STORAGE_KEY,
     STORAGE_VERSION,
+    SUPPORTED_DOMAINS,
     WS_TYPE_ENTITIES,
     WS_TYPE_GENERATE_TOKEN,
     WS_TYPE_LINK,
@@ -56,8 +58,24 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
     # The view is registered once: aiohttp refuses a second POST route for
     # the same path, so it cannot live in async_setup_entry. The config
-    # resolves the current entry lazily.
-    hass.http.register_view(SmartHomeView(cfg))
+    # resolves the current entry lazily. If the native alexa YAML got the
+    # route first this registration may clash — never let that kill the
+    # panel/websockets: voice keeps working via YAML until the user finishes
+    # the migration the repair issue guides them through.
+    try:
+        hass.http.register_view(SmartHomeView(cfg))
+    except Exception:  # noqa: BLE001 — aiohttp RuntimeError on duplicate route
+        _LOGGER.warning(
+            "Could not register the smart home view — another alexa "
+            "integration already owns /api/alexa/smart_home; the panel stays "
+            "usable for selection until the native YAML is removed"
+        )
+
+    if async_detect_native_alexa(hass, config):
+        _LOGGER.warning(
+            "Native alexa configuration detected in YAML — it shadows this "
+            "integration's smart home endpoint until removed"
+        )
 
     websocket_api.async_register_command(hass, ws_entities)
     websocket_api.async_register_command(hass, ws_set_expose)
@@ -161,14 +179,7 @@ _PANEL_VERSION = _read_panel_version()
 
 
 def _is_supported(entity_id: str) -> bool:
-    domain = entity_id.split(".", 1)[0]
-    # Domains the Alexa Smart Home API understands
-    return domain in {
-        "alert", "automation", "binary_sensor", "button", "camera", "climate",
-        "cover", "fan", "group", "humidifier", "input_boolean", "input_button",
-        "light", "lock", "media_player", "scene", "script", "sensor",
-        "switch", "vacuum", "water_heater",
-    }
+    return entity_id.split(".", 1)[0] in SUPPORTED_DOMAINS
 
 
 @callback

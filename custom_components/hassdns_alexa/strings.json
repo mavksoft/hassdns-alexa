@@ -17,5 +17,15 @@
     "abort": {
       "single_instance_allowed": "[%key:common::config_flow::abort::single_instance_allowed%]"
     }
+  },
+  "issues": {
+    "native_alexa_yaml": {
+      "title": "Native Alexa YAML configuration detected",
+      "description": "Your `configuration.yaml` still contains an `alexa:` section with `smart_home`. While it exists, the native integration owns the Alexa endpoint and **this panel does not control what Alexa sees**. Nothing was imported because the panel already has its own selection.\n\nTo finish the migration:\n1. Delete or comment out the `alexa:` section in `configuration.yaml` (if you use `!include`, the included file can stay as a backup — it does nothing without the include).\n2. Restart Home Assistant.\n\nUntil you do, voice control keeps working through the YAML exactly as before — nothing breaks."
+    },
+    "native_alexa_yaml_imported": {
+      "title": "Native Alexa YAML detected — migration started",
+      "description": "Your `configuration.yaml` still contains an `alexa:` section with `smart_home`. While it exists, the native integration owns the Alexa endpoint and **this panel does not control what Alexa sees** yet.\n\nAs a migration starting point, **{count} entities** matched by the YAML filter were imported into the panel — review them there.\n\nTo finish the migration:\n1. Check the imported entities in the Alexa panel.\n2. Delete or comment out the `alexa:` section in `configuration.yaml` (if you use `!include`, the included file can stay as a backup).\n3. Restart Home Assistant — discovery will keep serving the same entities, now driven by the panel.\n\nUntil you do, voice control keeps working through the YAML exactly as before — nothing breaks."
+    }
   }
 }
