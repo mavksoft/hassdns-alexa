@@ -562,6 +562,32 @@ null == n4 || n4({ LitElement: s4 });
 
 // custom_components/hassdns_alexa/frontend/src/hassdns-alexa-panel.js
 var WS = "hassdns_alexa";
+var VOICE_DOMAINS = [
+  "light",
+  "switch",
+  "fan",
+  "cover",
+  "climate",
+  "lock",
+  "media_player",
+  "scene",
+  "script",
+  "vacuum",
+  "input_boolean",
+  "water_heater",
+  "humidifier",
+  "group"
+];
+var READONLY_DOMAINS = [
+  "sensor",
+  "binary_sensor",
+  "automation",
+  "button",
+  "input_button",
+  "alert",
+  "camera"
+];
+var DOMAIN_ORDER = [...VOICE_DOMAINS, ...READONLY_DOMAINS];
 var DOMAIN_ICONS = {
   light: "mdi:lightbulb",
   switch: "mdi:toggle-switch",
@@ -585,52 +611,128 @@ var DOMAIN_ICONS = {
   button: "mdi:gesture-tap-button",
   alert: "mdi:alert"
 };
-var DOMAIN_LABELS = {
-  light: "Lights",
-  switch: "Switches",
-  climate: "Climate",
-  cover: "Covers",
-  lock: "Locks",
-  fan: "Fans",
-  media_player: "Media players",
-  scene: "Scenes",
-  script: "Scripts",
-  automation: "Automations",
-  vacuum: "Vacuums",
-  camera: "Cameras",
-  humidifier: "Humidifiers",
-  water_heater: "Water heaters",
-  sensor: "Sensors",
-  binary_sensor: "Binary sensors",
-  input_boolean: "Helpers",
-  button: "Buttons",
-  input_button: "Buttons",
-  group: "Groups",
-  alert: "Alerts"
+var I18N = {
+  es: {
+    of_exposed: (x2, y2) => `${x2} de ${y2} entidades expuestas`,
+    search: "Buscar por nombre o entidad",
+    all: "Todas",
+    no_area: "Sin \xE1rea",
+    readonly_note: "Solo lectura \u2014 \xFAtiles para rutinas de Alexa, no se controlan por voz",
+    voice_domains: { light: "Luces", switch: "Interruptores", fan: "Ventiladores", cover: "Persianas", climate: "Clima", lock: "Cerraduras", media_player: "Multimedia", scene: "Escenas", script: "Scripts", vacuum: "Aspiradoras", input_boolean: "Interruptores auxiliares", water_heater: "Termos", humidifier: "Humidificadores", group: "Grupos" },
+    ro_domains: { sensor: "Sensores", binary_sensor: "Sensores binarios", automation: "Automatizaciones", button: "Botones", input_button: "Botones auxiliares", alert: "Alertas", camera: "C\xE1maras" },
+    empty: "Ninguna entidad coincide con el filtro",
+    copied: "Copiado",
+    link_help: "Ayuda de vinculaci\xF3n",
+    copy: "Copiar",
+    gen_token: "Generar token de vinculaci\xF3n",
+    generating: "Generando\u2026",
+    link_title: "Vincular este Home Assistant con Alexa",
+    link_step1: "En la app Alexa, activa la skill \xABHassDNS Alexa\xBB e inicia sesi\xF3n.",
+    link_step2_pre: "Abre",
+    link_step2_post: "y pega estos datos:",
+    token_created: "Token de vinculaci\xF3n creado"
+  },
+  en: {
+    of_exposed: (x2, y2) => `${x2} of ${y2} entities exposed`,
+    search: "Search by name or entity",
+    all: "All",
+    no_area: "No area",
+    readonly_note: "Read-only \u2014 useful for Alexa routines, not voice-controlled",
+    voice_domains: { light: "Lights", switch: "Switches", fan: "Fans", cover: "Covers", climate: "Climate", lock: "Locks", media_player: "Media players", scene: "Scenes", script: "Scripts", vacuum: "Vacuums", input_boolean: "Input booleans", water_heater: "Water heaters", humidifier: "Humidifiers", group: "Groups" },
+    ro_domains: { sensor: "Sensors", binary_sensor: "Binary sensors", automation: "Automations", button: "Buttons", input_button: "Input buttons", alert: "Alerts", camera: "Cameras" },
+    empty: "No entity matches the filter",
+    copied: "Copied",
+    link_help: "Linking help",
+    copy: "Copy",
+    gen_token: "Generate link token",
+    generating: "Generating\u2026",
+    link_title: "Link this Home Assistant with Alexa",
+    link_step1: "In the Alexa app, enable the \xABHassDNS Alexa\xBB skill and sign in.",
+    link_step2_pre: "Open",
+    link_step2_post: "and paste:",
+    token_created: "Link token created"
+  },
+  de: {
+    of_exposed: (x2, y2) => `${x2} von ${y2} Entit\xE4ten freigegeben`,
+    search: "Nach Name oder Entit\xE4t suchen",
+    all: "Alle",
+    no_area: "Kein Bereich",
+    readonly_note: "Nur lesen \u2014 n\xFCtzlich f\xFCr Alexa-Routinen, nicht per Sprache steuerbar",
+    voice_domains: { light: "Lichter", switch: "Schalter", fan: "Ventilatoren", cover: "Rolll\xE4den", climate: "Klima", lock: "Schl\xF6sser", media_player: "Medienplayer", scene: "Szenen", script: "Skripte", vacuum: "Saugroboter", input_boolean: "Hilfsschalter", water_heater: "Warmwasser", humidifier: "Luftbefeuchter", group: "Gruppen" },
+    ro_domains: { sensor: "Sensoren", binary_sensor: "Bin\xE4rsensoren", automation: "Automationen", button: "Tasten", input_button: "Eingabetasten", alert: "Alarme", camera: "Kameras" },
+    empty: "Keine Entit\xE4t passt zum Filter",
+    copied: "Kopiert",
+    link_help: "Verkn\xFCpfungshilfe",
+    copy: "Kopieren",
+    gen_token: "Verkn\xFCpfungstoken erzeugen",
+    generating: "Erzeuge\u2026",
+    link_title: "Dieses Home Assistant mit Alexa verkn\xFCpfen",
+    link_step1: "Aktiviere in der Alexa-App den Skill \xABHassDNS Alexa\xBB und melde dich an.",
+    link_step2_pre: "\xD6ffne",
+    link_step2_post: "und f\xFCge diese Daten ein:",
+    token_created: "Verkn\xFCpfungstoken erzeugt"
+  },
+  fr: {
+    of_exposed: (x2, y2) => `${x2} entit\xE9s expos\xE9es sur ${y2}`,
+    search: "Rechercher par nom ou entit\xE9",
+    all: "Toutes",
+    no_area: "Sans zone",
+    readonly_note: "Lecture seule \u2014 utiles pour les routines Alexa, non pilotables \xE0 la voix",
+    voice_domains: { light: "Lumi\xE8res", switch: "Interrupteurs", fan: "Ventilateurs", cover: "Volets", climate: "Climat", lock: "Serrures", media_player: "M\xE9dias", scene: "Sc\xE8nes", script: "Scripts", vacuum: "Aspirateurs", input_boolean: "Interrupteurs virtuels", water_heater: "Chauffe-eau", humidifier: "Humidificateurs", group: "Groupes" },
+    ro_domains: { sensor: "Capteurs", binary_sensor: "Capteurs binaires", automation: "Automatisations", button: "Boutons", input_button: "Boutons virtuels", alert: "Alertes", camera: "Cam\xE9ras" },
+    empty: "Aucune entit\xE9 ne correspond au filtre",
+    copied: "Copi\xE9",
+    link_help: "Aide \xE0 la liaison",
+    copy: "Copier",
+    gen_token: "G\xE9n\xE9rer le token de liaison",
+    generating: "G\xE9n\xE9ration\u2026",
+    link_title: "Lier ce Home Assistant \xE0 Alexa",
+    link_step1: "Dans l'app Alexa, active la skill \xABHassDNS Alexa\xBB et connecte-toi.",
+    link_step2_pre: "Ouvre",
+    link_step2_post: "et colle ces donn\xE9es :",
+    token_created: "Token de liaison cr\xE9\xE9"
+  },
+  it: {
+    of_exposed: (x2, y2) => `${x2} di ${y2} entit\xE0 esposte`,
+    search: "Cerca per nome o entit\xE0",
+    all: "Tutte",
+    no_area: "Senza area",
+    readonly_note: "Sola lettura \u2014 utili per le routine Alexa, non controllabili a voce",
+    voice_domains: { light: "Luci", switch: "Interruttori", fan: "Ventilatori", cover: "Tapparelle", climate: "Clima", lock: "Serrature", media_player: "Media player", scene: "Scene", script: "Script", vacuum: "Aspirapolvere", input_boolean: "Interruttori virtuali", water_heater: "Scaldabagni", humidifier: "Umidificatori", group: "Gruppi" },
+    ro_domains: { sensor: "Sensori", binary_sensor: "Sensori binari", automation: "Automazioni", button: "Pulsanti", input_button: "Pulsanti virtuali", alert: "Avvisi", camera: "Videocamere" },
+    empty: "Nessuna entit\xE0 corrisponde al filtro",
+    copied: "Copiato",
+    link_help: "Aiuto collegamento",
+    copy: "Copia",
+    gen_token: "Genera token di collegamento",
+    generating: "Generazione\u2026",
+    link_title: "Collega questo Home Assistant ad Alexa",
+    link_step1: "Nell'app Alexa, attiva la skill \xABHassDNS Alexa\xBB e accedi.",
+    link_step2_pre: "Apri",
+    link_step2_post: "e incolla questi dati:",
+    token_created: "Token di collegamento creato"
+  },
+  pt: {
+    of_exposed: (x2, y2) => `${x2} de ${y2} entidades expostas`,
+    search: "Procurar por nome ou entidade",
+    all: "Todas",
+    no_area: "Sem \xE1rea",
+    readonly_note: "S\xF3 leitura \u2014 \xFAteis para rotinas Alexa, n\xE3o control\xE1veis por voz",
+    voice_domains: { light: "Luzes", switch: "Interruptores", fan: "Ventoinhas", cover: "Estores", climate: "Clima", lock: "Fechaduras", media_player: "Media players", scene: "Cenas", script: "Scripts", vacuum: "Aspiradores", input_boolean: "Interruptores virtuais", water_heater: "Termoacumuladores", humidifier: "Humidificadores", group: "Grupos" },
+    ro_domains: { sensor: "Sensores", binary_sensor: "Sensores bin\xE1rios", automation: "Automa\xE7\xF5es", button: "Bot\xF5es", input_button: "Bot\xF5es virtuais", alert: "Alertas", camera: "C\xE2maras" },
+    empty: "Nenhuma entidade corresponde ao filtro",
+    copied: "Copiado",
+    link_help: "Ajuda de liga\xE7\xE3o",
+    copy: "Copiar",
+    gen_token: "Gerar token de liga\xE7\xE3o",
+    generating: "A gerar\u2026",
+    link_title: "Ligar este Home Assistant \xE0 Alexa",
+    link_step1: "Na app Alexa, ativa a skill \xABHassDNS Alexa\xBB e inicia sess\xE3o.",
+    link_step2_pre: "Abre",
+    link_step2_post: "e cola estes dados:",
+    token_created: "Token de liga\xE7\xE3o criado"
+  }
 };
-var DOMAIN_ORDER = [
-  "light",
-  "switch",
-  "climate",
-  "cover",
-  "lock",
-  "fan",
-  "media_player",
-  "scene",
-  "script",
-  "automation",
-  "vacuum",
-  "humidifier",
-  "water_heater",
-  "camera",
-  "sensor",
-  "binary_sensor",
-  "input_boolean",
-  "button",
-  "input_button",
-  "group",
-  "alert"
-];
 var HassdnsAlexaPanel = class extends s4 {
   static properties = {
     hass: { attribute: false },
@@ -638,7 +740,9 @@ var HassdnsAlexaPanel = class extends s4 {
     _entities: { state: true },
     _link: { state: true },
     _q: { state: true },
+    _area: { state: true },
     _showHelp: { state: true },
+    _openRO: { state: true },
     _busy: { state: true }
   };
   constructor() {
@@ -646,7 +750,13 @@ var HassdnsAlexaPanel = class extends s4 {
     this._entities = [];
     this._link = null;
     this._q = "";
+    this._area = "";
     this._showHelp = false;
+    this._openRO = {};
+  }
+  get _t() {
+    const lang = (this.hass && this.hass.language || "en").slice(0, 2);
+    return I18N[lang] || I18N.en;
   }
   connectedCallback() {
     super.connectedCallback();
@@ -679,16 +789,15 @@ var HassdnsAlexaPanel = class extends s4 {
       const res = await this.hass.callWS({ type: `${WS}/generate_token` });
       const token = res.token ?? res;
       this._link = { ...this._link, link_token: token };
-      this._toast("Link token created");
+      this._toast(this._t.token_created);
     } catch (err) {
       this._toast(err.message || err.code || "Token error");
     }
     this._busy = false;
   }
   _copy(e4) {
-    const text = e4.currentTarget.dataset.text;
-    navigator.clipboard.writeText(text);
-    this._toast(this.hass.localize("ui.common.copied") || "Copied");
+    navigator.clipboard.writeText(e4.currentTarget.dataset.text);
+    this._toast(this._t.copied);
   }
   _toast(text) {
     const el = this.shadowRoot.querySelector(".toast");
@@ -697,82 +806,140 @@ var HassdnsAlexaPanel = class extends s4 {
     clearTimeout(this._tt);
     this._tt = setTimeout(() => el.classList.remove("show"), 2200);
   }
-  get _filtered() {
-    const q = this._q.toLowerCase();
-    const list = q ? this._entities.filter(
-      (e4) => e4.name.toLowerCase().includes(q) || e4.entity_id.includes(q)
-    ) : this._entities;
+  get _visible() {
+    const q = this._q.toLowerCase().trim();
+    return this._entities.filter((e4) => {
+      if (this._area === "__none__") {
+        if ((e4.area || "") !== "") return false;
+      } else if (this._area && (e4.area || "") !== this._area) return false;
+      if (q && !e4.name.toLowerCase().includes(q) && !e4.entity_id.includes(q)) return false;
+      return true;
+    });
+  }
+  get _noAreaCount() {
+    return this._entities.filter((e4) => !(e4.area || "")).length;
+  }
+  get _areas() {
+    const set = /* @__PURE__ */ new Map();
+    for (const e4 of this._entities) {
+      const a3 = e4.area || "";
+      if (a3) set.set(a3, (set.get(a3) || 0) + 1);
+    }
+    return [...set.entries()].sort((a3, b2) => b2[1] - a3[1]);
+  }
+  _groups(list, domains) {
     const groups = /* @__PURE__ */ new Map();
     for (const e4 of list) {
-      const g2 = e4.domain;
-      if (!groups.has(g2)) groups.set(g2, []);
-      groups.get(g2).push(e4);
+      if (!domains.includes(e4.domain)) continue;
+      if (!groups.has(e4.domain)) groups.set(e4.domain, []);
+      groups.get(e4.domain).push(e4);
     }
-    return new Map(
-      [...groups.entries()].sort(
-        (a3, b2) => (DOMAIN_ORDER.indexOf(a3[0]) + 1 || 99) - (DOMAIN_ORDER.indexOf(b2[0]) + 1 || 99)
-      )
+    for (const ents of groups.values()) {
+      ents.sort((a3, b2) => a3.name.localeCompare(b2.name));
+    }
+    return [...groups.entries()].sort(
+      (a3, b2) => DOMAIN_ORDER.indexOf(a3[0]) - DOMAIN_ORDER.indexOf(b2[0])
     );
   }
+  _renderCard(e4, readonly) {
+    return x`
+      <button class="ent ${e4.exposed ? "on" : ""} ${readonly ? "ro" : ""}" data-eid=${e4.entity_id}
+        @click=${this._toggle} title=${e4.entity_id}>
+        <ha-icon icon=${e4.icon || DOMAIN_ICONS[e4.domain] || "mdi:eye"}></ha-icon>
+        <span class="n">${e4.name}</span>
+        <span class="d">${e4.area || this._t.no_area}</span>
+        <span class="sw ${e4.exposed ? "on" : ""}"></span>
+      </button>`;
+  }
   render() {
+    const t3 = this._t;
     const exposed = this._entities.filter((e4) => e4.exposed).length;
+    const vis = this._visible;
+    const voiceGroups = this._groups(vis, VOICE_DOMAINS);
+    const roGroups = this._groups(vis, READONLY_DOMAINS);
+    const searching = this._q.trim() !== "" || this._area !== "";
     return x`
       <div class="page">
         <header>
           <img class="brand-logo" src="/api/hassdns_alexa/static/logo.png" alt="HassDNS" />
           <div class="h-text">
             <h1>HassDNS Alexa</h1>
-            <p class="sub">${exposed} / ${this._entities.length} entities exposed</p>
+            <p class="sub">${t3.of_exposed(exposed, this._entities.length)}</p>
           </div>
-          <ha-textfield
-            class="search" icon="mdi:magnify" .value=${this._q}
-            placeholder="Search entities"
-            @input=${(e4) => this._q = e4.target.value}
-          ></ha-textfield>
-          <ha-icon-button class="help" label="Link help" path="mdi:link-variant"
-            @click=${() => this._showHelp = !this._showHelp}></ha-icon-button>
+          <div class="searchbox">
+            <ha-icon icon="mdi:magnify"></ha-icon>
+            <input class="search" type="text" .value=${this._q}
+              placeholder=${t3.search}
+              @input=${(e4) => this._q = e4.target.value} />
+          </div>
+          <button class="ibtn help" title=${t3.link_help}
+            @click=${() => this._showHelp = !this._showHelp}>
+            <ha-icon icon="mdi:link-variant"></ha-icon>
+          </button>
         </header>
 
+        ${this._areas.length || this._noAreaCount ? x`
+          <div class="chips">
+            <button class="chip ${this._area === "" ? "sel" : ""}"
+              @click=${() => this._area = ""}>${t3.all}</button>
+            ${this._areas.map(([a3, n5]) => x`
+              <button class="chip ${this._area === a3 ? "sel" : ""}"
+                @click=${() => this._area = this._area === a3 ? "" : a3}>${a3} <span>${n5}</span></button>`)}
+            ${this._noAreaCount ? x`
+              <button class="chip ${this._area === "__none__" ? "sel" : ""}"
+                @click=${() => this._area = this._area === "__none__" ? "" : "__none__"}>${t3.no_area} <span>${this._noAreaCount}</span></button>` : ""}
+          </div>` : ""}
+
         ${this._showHelp && this._link ? x`<div class="linkbox card">
-              <h2>Link this Home Assistant with Alexa</h2>
+              <h2>${t3.link_title}</h2>
               <ol>
-                <li>In the Alexa app, enable the <b>HassDNS Alexa</b> skill and sign in.</li>
-                <li>On the <a href="${this._link.cloud_url}" target="_blank">${this._link.cloud_url}</a>
-                    linking page, paste:</li>
+                <li>${t3.link_step1}</li>
+                <li>${t3.link_step2_pre} <a href="${this._link.cloud_url}" target="_blank">${this._link.cloud_url}</a>
+                    ${t3.link_step2_post}</li>
               </ol>
               <div class="row">
                 <span class="lbl">URL</span>
                 <code>${this._link.ha_url}</code>
-                <ha-icon-button label="Copy" path="mdi:content-copy"
-                  data-text=${this._link.ha_url} @click=${this._copy}></ha-icon-button>
+                <button class="ibtn" title=${t3.copy}
+                  data-text=${this._link.ha_url} @click=${this._copy}>
+                  <ha-icon icon="mdi:content-copy"></ha-icon>
+                </button>
               </div>
               ${this._link.link_token ? x`<div class="row">
                     <span class="lbl">Token</span>
                     <code class="tok">${this._link.link_token}</code>
-                    <ha-icon-button label="Copy" path="mdi:content-copy"
-                      data-text=${this._link.link_token} @click=${this._copy}></ha-icon-button>
+                    <button class="ibtn" title=${t3.copy}
+                      data-text=${this._link.link_token} @click=${this._copy}>
+                      <ha-icon icon="mdi:content-copy"></ha-icon>
+                    </button>
                   </div>` : x`<button class="gen" ?disabled=${this._busy}
-                    @click=${this._genToken}>${this._busy ? "Generating\u2026" : "Generate link token"}</button>`}
+                    @click=${this._genToken}>${this._busy ? t3.generating : t3.gen_token}</button>`}
             </div>` : ""}
 
-        ${[...this._filtered.entries()].map(
+        ${voiceGroups.map(
       ([domain, ents]) => x`
             <section>
-              <h3>${DOMAIN_LABELS[domain] || domain} <span>${ents.length}</span></h3>
-              <div class="grid">
-                ${ents.map(
-        (e4) => x`
-                    <button class="ent ${e4.exposed ? "on" : ""}" data-eid=${e4.entity_id}
-                      @click=${this._toggle}>
-                      <ha-icon icon=${e4.icon || DOMAIN_ICONS[e4.domain] || "mdi:eye"}></ha-icon>
-                      <span class="n">${e4.name}</span>
-                      <span class="d">${e4.entity_id}</span>
-                      <span class="sw ${e4.exposed ? "on" : ""}"></span>
-                    </button>`
-      )}
-              </div>
+              <h3>${t3.voice_domains[domain] || domain} <span>${ents.length}</span></h3>
+              <div class="grid">${ents.map((e4) => this._renderCard(e4, false))}</div>
             </section>`
     )}
+
+        ${roGroups.map(
+      ([domain, ents]) => {
+        const open = searching || this._openRO[domain];
+        return x`
+            <section class="rosec">
+              <h3 class="roh" @click=${() => this._openRO = { ...this._openRO, [domain]: !open }}>
+                <ha-icon icon=${open ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
+                ${t3.ro_domains[domain] || domain} <span>${ents.length}</span>
+                <em>${t3.readonly_note}</em>
+              </h3>
+              ${open ? x`<div class="grid">${ents.map((e4) => this._renderCard(e4, true))}</div>` : ""}
+            </section>`;
+      }
+    )}
+
+        ${!voiceGroups.length && !roGroups.length ? x`<p class="empty">${t3.empty}</p>` : ""}
         <div class="toast"></div>
       </div>
     `;
@@ -781,54 +948,75 @@ var HassdnsAlexaPanel = class extends s4 {
     :host { display: block; height: 100%; overflow-y: auto;
       background: var(--primary-background-color); color: var(--primary-text-color); }
     .page { max-width: 1100px; margin: 0 auto; padding: 16px 20px 80px; }
-    header { display: flex; align-items: center; gap: 14px; padding: 6px 0 18px; flex-wrap: wrap; }
-    header > ha-icon { --mdc-icon-size: 34px; color: var(--primary-color); }
+    header { display: flex; align-items: center; gap: 14px; padding: 6px 0 14px; flex-wrap: wrap; }
     .brand-logo { width: 40px; height: 40px; border-radius: 9px; flex: none; }
-    h1 { font-size: 1.4rem; margin: 0; }
-    .sub { margin: 0; font-size: .85rem; color: var(--secondary-text-color); }
-    .search { flex: 1; min-width: 200px; }
-    .card { background: var(--card-background-color); border-radius: 12px;
-      padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--ha-card-box-shadow, none); }
-    .linkbox h2 { margin: 0 0 8px; font-size: 1.05rem; }
-    .linkbox ol { margin: 0 0 10px; padding-left: 20px; font-size: .9rem; }
-    .linkbox .row { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
-    .linkbox .lbl { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em;
-      color: var(--secondary-text-color); width: 48px; }
-    .linkbox code { flex: 1; overflow-x: auto; white-space: nowrap; font-size: .82rem;
-      background: var(--secondary-background-color); padding: 8px 10px; border-radius: 8px; }
-    section h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
-      color: var(--secondary-text-color); margin: 18px 4px 8px; font-weight: 600; }
-    section h3 span { opacity: .6; font-weight: 400; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
-    .ent { position: relative; text-align: left; border: 1px solid var(--divider-color);
-      background: var(--card-background-color); border-radius: 12px; padding: 12px 12px 12px 40px;
-      cursor: pointer; color: inherit; font: inherit; display: block; width: 100%;
-      transition: border-color .15s, box-shadow .15s; }
+    .h-text { flex: 1; min-width: 150px; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0; }
+    .sub { color: var(--secondary-text-color); font-size: 13px; margin: 2px 0 0; }
+    .searchbox { display: flex; align-items: center; gap: 8px; width: 300px; max-width: 100%;
+      background: var(--card-background-color); border: 1px solid var(--divider-color);
+      border-radius: 10px; padding: 0 12px; height: 40px; box-sizing: border-box; }
+    .searchbox:focus-within { border-color: var(--primary-color); }
+    .searchbox ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); flex: none; }
+    .search { flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+      color: var(--primary-text-color); font-size: 14px; font-family: inherit; height: 100%; }
+    .search::placeholder { color: var(--secondary-text-color); opacity: .8; }
+    .ibtn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+      border: none; border-radius: 50%; background: transparent; cursor: pointer; padding: 0;
+      color: var(--secondary-text-color); flex: none; }
+    .ibtn:hover { background: var(--divider-color); color: var(--primary-color); }
+    .ibtn ha-icon { --mdc-icon-size: 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 16px; }
+    .chip { border: 1px solid var(--divider-color); background: var(--card-background-color);
+      color: var(--primary-text-color); border-radius: 999px; padding: 6px 13px; font-size: 13px;
+      cursor: pointer; font-family: inherit; }
+    .chip span { color: var(--secondary-text-color); font-size: 11px; margin-left: 3px; }
+    .chip.sel { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: var(--primary-color); }
+    .chip.sel span { color: inherit; opacity: .75; }
+    section { margin-bottom: 22px; }
+    h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px;
+      color: var(--secondary-text-color); margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
+    h3 span { background: var(--divider-color); border-radius: 8px; padding: 1px 7px; font-size: 11px; }
+    h3 em { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 12px; opacity: .85; }
+    .roh { cursor: pointer; user-select: none; }
+    .roh ha-icon { --mdc-icon-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+    .ent { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+      text-align: left; padding: 13px 14px 12px; border-radius: 12px; cursor: pointer; font-family: inherit;
+      border: 1px solid var(--divider-color); background: var(--card-background-color);
+      color: var(--primary-text-color); }
     .ent:hover { border-color: var(--primary-color); }
-    .ent:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
-    .ent.on { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 8%, var(--card-background-color)); }
-    .ent > ha-icon { position: absolute; left: 12px; top: 14px; color: var(--secondary-text-color); }
-    .ent.on > ha-icon { color: var(--primary-color); }
-    .ent .n { display: block; font-size: .9rem; font-weight: 500; overflow: hidden;
-      text-overflow: ellipsis; white-space: nowrap; padding-right: 30px; }
-    .ent .d { display: block; font-size: .72rem; color: var(--secondary-text-color);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sw { position: absolute; right: 10px; top: 10px; width: 28px; height: 16px; border-radius: 8px;
+    .ent.on { border-color: var(--primary-color); box-shadow: inset 0 0 0 1px var(--primary-color); }
+    .ent ha-icon { --mdc-icon-size: 21px; color: var(--secondary-text-color); }
+    .ent.on ha-icon { color: var(--primary-color); }
+    .ent.ro { opacity: .8; }
+    .n { font-size: 14px; font-weight: 500; line-height: 1.25; overflow: hidden; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .d { font-size: 11.5px; color: var(--secondary-text-color); }
+    .sw { position: absolute; top: 11px; right: 11px; width: 26px; height: 15px; border-radius: 999px;
       background: var(--divider-color); transition: background .15s; }
-    .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+    .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px;
       border-radius: 50%; background: var(--card-background-color); transition: transform .15s; }
     .sw.on { background: var(--primary-color); }
-    .sw.on::after { transform: translateX(12px); }
-    .gen { background: var(--primary-color); color: var(--text-primary-color, #fff);
-      border: 0; border-radius: 8px; padding: 10px 18px; font: inherit; font-weight: 500;
-      cursor: pointer; margin-top: 6px; }
-    .gen:disabled { opacity: .6; cursor: default; }
-    .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    .sw.on::after { transform: translateX(11px); }
+    .empty { color: var(--secondary-text-color); text-align: center; padding: 40px 0; }
+    .linkbox { border: 1px solid var(--divider-color); border-radius: 12px; padding: 16px 18px;
+      margin-bottom: 20px; background: var(--card-background-color); }
+    .linkbox h2 { font-size: 16px; margin: 0 0 8px; }
+    .linkbox ol { margin: 0 0 10px 18px; color: var(--secondary-text-color); font-size: 14px; }
+    .linkbox .row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .linkbox .lbl { font-size: 12px; color: var(--secondary-text-color); width: 44px; flex: none; }
+    .linkbox code { flex: 1; font-size: 12px; background: var(--secondary-background-color, rgba(0,0,0,.12));
+      padding: 7px 10px; border-radius: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gen { margin-top: 10px; border: none; border-radius: 9px; padding: 10px 18px; font-size: 14px;
+      background: var(--primary-color); color: var(--text-primary-color, #fff); cursor: pointer; font-family: inherit; }
+    .gen:disabled { opacity: .5; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px);
       background: var(--card-background-color); color: var(--primary-text-color);
-      border: 1px solid var(--divider-color); border-radius: 10px; padding: 8px 16px;
-      font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
-    .toast.show { opacity: 1; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+      border: 1px solid var(--divider-color); border-radius: 10px; padding: 10px 18px; font-size: 14px;
+      opacity: 0; transition: all .25s; pointer-events: none; z-index: 10; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    @media (max-width: 640px) { .searchbox { width: 100%; } .grid { grid-template-columns: 1fr 1fr; } }
   `;
 };
 customElements.define("hassdns-alexa-panel", HassdnsAlexaPanel);

@@ -107,7 +107,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         config={
             "_panel_custom": {
                 "name": "hassdns-alexa-panel",
-                "module_url": f"/api/{DOMAIN}/static/hassdns-alexa-panel.js",
+                "module_url": f"/api/{DOMAIN}/static/hassdns-alexa-panel.js?v={_PANEL_VERSION}",
             }
         },
         require_admin=True,
@@ -141,6 +141,23 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 def _cfg(hass: HomeAssistant) -> HassdnsAlexaConfig | None:
     return hass.data.get(DOMAIN, {}).get(DATA_CONFIG)
+
+
+def _read_panel_version() -> str:
+    """Version del manifest para cache-busting del panel (los navegadores
+    cachean los modulos de paneles custom agresivamente; sin esto, tras cada
+    actualizacion los usuarios ven el panel viejo — paso en produccion)."""
+    try:
+        import json as _json
+        from pathlib import Path as _Path
+        return _json.loads(
+            (_Path(__file__).parent / "manifest.json").read_text()
+        ).get("version", "0")
+    except Exception:
+        return "0"
+
+
+_PANEL_VERSION = _read_panel_version()
 
 
 def _is_supported(entity_id: str) -> bool:

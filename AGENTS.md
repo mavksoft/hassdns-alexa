@@ -77,6 +77,10 @@ curl -sk https://demo.ha-cloud.es:8443/api/alexa/smart_home -X POST \
 #    (usa hc_links + config.php; no sacar secretos del server)
 ```
 
+## Acceso de agente al HA de producción (mavksoft)
+
+- LLAT del HA real del usuario: `~/.config/devin/secrets/hassdns_ha_llat` (600, fuera de git) — mismo token que usa la vinculación Alexa de producción; NO rotarlo/revocarlo sin avisar (rompería la voz). Sirve para análisis vía API: `wss://mavksoft.hassdns.com/api/websocket`.
+
 ## Reglas duras del proyecto
 
 - `public/.htaccess` lleva `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1`
