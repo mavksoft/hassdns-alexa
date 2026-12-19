@@ -95,6 +95,20 @@ curl -sk https://demo.ha-cloud.es:8443/api/alexa/smart_home -X POST \
 - i18n: 6 idiomas (es/en/de/fr/it/pt) en toda cadena nueva — `lib/i18n/`.
 - Commit + push inmediato; registrar cada fix en CodeLink (`hassdns-alexa`).
 
+## Notas operativas (19-dic-2026)
+
+- El demo YA NO tiene alexa en YAML — migrado a la integración en el test
+  de v0.2.1 (tenía smart_home vacío de la época de certificación). Sus 4
+  input_boolean están expuestos vía panel. No re-añadir alexa: al YAML.
+- Password demo `amazon-cert` rotada 19-dic: en
+  ~/.config/devin/secrets/hassdns_demo_password (+ refresh token OAuth en
+  hassdns_demo_refresh para flujo headless).
+- Producción (mavksoft.hassdns.com): migración YAML→panel completada —
+  usuario comentó alexa: !include alexa.yaml, verificado 51/51 exactas.
+  HA producción sirve TLS directo en 8123 (http plano deshabilitado).
+- v0.2.1 añade migration.py: auto-importa YAML nativo al store vacío +
+  repair issue x6. Register_view ya tolera colisión de ruta.
+
 ## Pendientes (estado 27-nov-2026)
 
 - ⏳ Amazon: `Qd3DwiLD` FAILED 2-dic — **3er fallo, causa raíz definitiva**:
