@@ -30,6 +30,7 @@ WS_TYPE_SET_EXPOSE = f"{DOMAIN}/set_expose"
 WS_TYPE_LINK = f"{DOMAIN}/link"
 WS_TYPE_GENERATE_TOKEN = f"{DOMAIN}/generate_token"
 WS_TYPE_SET_ENTITY_CONFIG = f"{DOMAIN}/set_entity_config"
+WS_TYPE_DELETE_ENTITY = f"{DOMAIN}/delete_entity"
 
 # Domains the Alexa Smart Home API understands
 SUPPORTED_DOMAINS = {

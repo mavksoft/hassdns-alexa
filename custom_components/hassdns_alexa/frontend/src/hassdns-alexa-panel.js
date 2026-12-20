@@ -44,6 +44,18 @@ const I18N = {
     alias_hint: "Es el nombre que Alexa escuchará. Corto y fácil de decir funciona mejor. Déjalo vacío para usar el nombre de la entidad. Tras guardar, di «Alexa, descubre dispositivos» para aplicarlo.",
     alias_save: "Guardar", alias_cancel: "Cancelar",
     alias_saved: "Guardado — di «Alexa, descubre dispositivos» para aplicarlo",
+    del_entity: "Borrar entidad de Home Assistant",
+    del_title: "Borrar entidad",
+    del_body_orphan: (n) => `«${n}» ya no existe en ningún dispositivo — es un resto histórico. Borrarla es limpieza pura: desaparece de Home Assistant.`,
+    del_body_unavailable: (n) => `«${n}» pertenece a un dispositivo que existe pero ahora no responde. Si la borras, cuando vuelva la entidad reaparecerá de fábrica — sin tu nombre, área ni historial. Bórrala solo si el dispositivo se ha ido para siempre.`,
+    del_body_disabled: (n) => `«${n}» está deshabilitada. Si la borras y el dispositivo sigue existiendo, la entidad puede reaparecer activada y sin tu configuración.`,
+    del_confirm: "Borrar definitivamente",
+    del_done: "Entidad borrada de Home Assistant",
+    tip_blocked_active: "Solo se pueden borrar entidades no disponibles u obsoletas",
+    tip_blocked_noreg: "Sin entrada en el registro — se gestiona desde YAML o su integración",
+    cls_orphan: "obsoleta",
+    cls_unavailable: "no disponible",
+    cls_disabled: "deshabilitada",
   },
   en: {
     of_exposed: (x, y) => `${x} of ${y} entities exposed`,
@@ -65,6 +77,18 @@ const I18N = {
     alias_hint: "This is the name Alexa will listen for. Short and easy to say works best. Leave it empty to use the entity name. After saving, say \"Alexa, discover devices\" to apply it.",
     alias_save: "Save", alias_cancel: "Cancel",
     alias_saved: "Saved — say \"Alexa, discover devices\" to apply it",
+    del_entity: "Delete entity from Home Assistant",
+    del_title: "Delete entity",
+    del_body_orphan: (n) => `"${n}" no longer exists on any device — it's historic residue. Deleting it is pure cleanup: it disappears from Home Assistant.`,
+    del_body_unavailable: (n) => `"${n}" belongs to a device that exists but is not responding right now. If you delete it, when it comes back the entity will be re-created factory-fresh — without your name, area or history. Only delete if the device is gone for good.`,
+    del_body_disabled: (n) => `"${n}" is disabled. If you delete it and the device still exists, the entity may come back enabled and without your configuration.`,
+    del_confirm: "Delete permanently",
+    del_done: "Entity deleted from Home Assistant",
+    tip_blocked_active: "Only unavailable or obsolete entities can be deleted",
+    tip_blocked_noreg: "No registry entry — managed by YAML or its integration",
+    cls_orphan: "obsolete",
+    cls_unavailable: "unavailable",
+    cls_disabled: "disabled",
   },
   de: {
     of_exposed: (x, y) => `${x} von ${y} Entitäten freigegeben`,
@@ -86,6 +110,18 @@ const I18N = {
     alias_hint: "Das ist der Name, auf den Alexa hört. Kurz und gut sprechbar funktioniert am besten. Leer lassen, um den Entitätsnamen zu nutzen. Sage danach \"Alexa, entdecke Geräte\", um ihn zu übernehmen.",
     alias_save: "Speichern", alias_cancel: "Abbrechen",
     alias_saved: "Gespeichert — sage \"Alexa, entdecke Geräte\", um ihn zu übernehmen",
+    del_entity: "Entität aus Home Assistant löschen",
+    del_title: "Entität löschen",
+    del_body_orphan: (n) => `„${n}" existiert an keinem Gerät mehr — ein historischer Rest. Das Löschen ist reine Bereinigung: sie verschwindet aus Home Assistant.`,
+    del_body_unavailable: (n) => `„${n}" gehört zu einem Gerät, das existiert, aber gerade nicht antwortet. Beim Löschen wird die Entität bei der Rückkehr des Geräts neu erstellt — ohne deinen Namen, Bereich oder Verlauf. Nur löschen, wenn das Gerät endgültig weg ist.`,
+    del_body_disabled: (n) => `„${n}" ist deaktiviert. Beim Löschen kann die Entität aktiviert und ohne deine Konfiguration wiederkehren, falls das Gerät noch existiert.`,
+    del_confirm: "Endgültig löschen",
+    del_done: "Entität aus Home Assistant gelöscht",
+    tip_blocked_active: "Nur nicht verfügbare oder veraltete Entitäten können gelöscht werden",
+    tip_blocked_noreg: "Kein Registereintrag — wird über YAML oder die Integration verwaltet",
+    cls_orphan: "veraltet",
+    cls_unavailable: "nicht verfügbar",
+    cls_disabled: "deaktiviert",
   },
   fr: {
     of_exposed: (x, y) => `${x} entités exposées sur ${y}`,
@@ -107,6 +143,18 @@ const I18N = {
     alias_hint: "C'est le nom qu'Alexa écoutera. Court et facile à dire, c'est mieux. Laisse vide pour utiliser le nom de l'entité. Dis ensuite « Alexa, découvre mes appareils » pour l'appliquer.",
     alias_save: "Enregistrer", alias_cancel: "Annuler",
     alias_saved: "Enregistré — dis « Alexa, découvre mes appareils » pour l'appliquer",
+    del_entity: "Supprimer l'entité de Home Assistant",
+    del_title: "Supprimer l'entité",
+    del_body_orphan: (n) => `« ${n} » n'existe plus sur aucun appareil — c'est un reste historique. La supprimer est un nettoyage pur : elle disparaît de Home Assistant.`,
+    del_body_unavailable: (n) => `« ${n} » appartient à un appareil qui existe mais ne répond pas actuellement. Si tu la supprimes, l'entité sera recréée à zéro au retour de l'appareil — sans ton nom, ta zone ni l'historique. Ne supprime que si l'appareil est parti pour de bon.`,
+    del_body_disabled: (n) => `« ${n} » est désactivée. Si tu la supprimes et que l'appareil existe encore, l'entité peut revenir activée et sans ta configuration.`,
+    del_confirm: "Supprimer définitivement",
+    del_done: "Entité supprimée de Home Assistant",
+    tip_blocked_active: "Seules les entités indisponibles ou obsolètes peuvent être supprimées",
+    tip_blocked_noreg: "Pas d'entrée au registre — gérée par YAML ou son intégration",
+    cls_orphan: "obsolète",
+    cls_unavailable: "indisponible",
+    cls_disabled: "désactivée",
   },
   it: {
     of_exposed: (x, y) => `${x} di ${y} entità esposte`,
@@ -128,6 +176,18 @@ const I18N = {
     alias_hint: "È il nome che Alexa ascolterà. Corto e facile da dire funziona meglio. Lascialo vuoto per usare il nome dell'entità. Poi di' «Alexa, rileva dispositivi» per applicarlo.",
     alias_save: "Salva", alias_cancel: "Annulla",
     alias_saved: "Salvato — di' «Alexa, rileva dispositivi» per applicarlo",
+    del_entity: "Elimina entità da Home Assistant",
+    del_title: "Elimina entità",
+    del_body_orphan: (n) => `«${n}» non esiste più su nessun dispositivo — è un residuo storico. Eliminarla è pulizia pura: sparisce da Home Assistant.`,
+    del_body_unavailable: (n) => `«${n}» appartiene a un dispositivo che esiste ma ora non risponde. Se la elimini, quando tornerà l'entità verrà ricreata da zero — senza nome, area né storico. Eliminala solo se il dispositivo se n'è andato per sempre.`,
+    del_body_disabled: (n) => `«${n}» è disabilitata. Se la elimini e il dispositivo esiste ancora, l'entità può tornare abilitata e senza la tua configurazione.`,
+    del_confirm: "Elimina definitivamente",
+    del_done: "Entità eliminata da Home Assistant",
+    tip_blocked_active: "Si possono eliminare solo entità non disponibili o obsolete",
+    tip_blocked_noreg: "Nessuna voce nel registro — gestita da YAML o dalla sua integrazione",
+    cls_orphan: "obsoleta",
+    cls_unavailable: "non disponibile",
+    cls_disabled: "disabilitata",
   },
   pt: {
     of_exposed: (x, y) => `${x} de ${y} entidades expostas`,
@@ -149,6 +209,18 @@ const I18N = {
     alias_hint: "É o nome que o Alexa vai ouvir. Curto e fácil de dizer funciona melhor. Deixa vazio para usar o nome da entidade. Depois diz «Alexa, descobre dispositivos» para aplicar.",
     alias_save: "Guardar", alias_cancel: "Cancelar",
     alias_saved: "Guardado — diz «Alexa, descobre dispositivos» para aplicar",
+    del_entity: "Eliminar entidade do Home Assistant",
+    del_title: "Eliminar entidade",
+    del_body_orphan: (n) => `«${n}» já não existe em nenhum dispositivo — é um resto histórico. Eliminar é limpeza pura: desaparece do Home Assistant.`,
+    del_body_unavailable: (n) => `«${n}» pertence a um dispositivo que existe mas não responde agora. Se a eliminares, quando voltar a entidade será recriada de fábrica — sem o teu nome, área nem histórico. Elimina só se o dispositivo se foi para sempre.`,
+    del_body_disabled: (n) => `«${n}» está desativada. Se a eliminares e o dispositivo ainda existir, a entidade pode voltar ativada e sem a tua configuração.`,
+    del_confirm: "Eliminar definitivamente",
+    del_done: "Entidade eliminada do Home Assistant",
+    tip_blocked_active: "Só se podem eliminar entidades indisponíveis ou obsoletas",
+    tip_blocked_noreg: "Sem entrada no registo — gerida por YAML ou pela sua integração",
+    cls_orphan: "obsoleta",
+    cls_unavailable: "indisponível",
+    cls_disabled: "desativada",
   },
 };
 
@@ -165,6 +237,8 @@ class HassdnsAlexaPanel extends LitElement {
     _busy: { state: true },
     _editing: { state: true },
     _editValue: { state: true },
+    _deleting: { state: true },
+    _delBusy: { state: true },
   };
 
   constructor() {
@@ -177,6 +251,8 @@ class HassdnsAlexaPanel extends LitElement {
     this._openRO = {};
     this._editing = null;
     this._editValue = "";
+    this._deleting = null;
+    this._delBusy = false;
   }
 
   get _t() {
@@ -202,6 +278,9 @@ class HassdnsAlexaPanel extends LitElement {
     const entity_id = e.currentTarget.dataset.eid;
     const ent = this._entities.find((x) => x.entity_id === entity_id);
     if (!ent) return;
+    // Dead residue (no state at all) can never be discovered — exposing it
+    // is meaningless, the card only exists so it can be deleted.
+    if (ent.cls === "orphan" || ent.cls === "disabled") return;
     const expose = !ent.exposed;
     try {
       await this.hass.callWS({ type: `${WS}/set_expose`, entity_id, expose });
@@ -276,6 +355,33 @@ class HassdnsAlexaPanel extends LitElement {
     this._tt = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
+  _openDelete(e) {
+    e.stopPropagation();
+    const entity_id = e.currentTarget.dataset.eid;
+    if (!this._entities.some((x) => x.entity_id === entity_id)) return;
+    this._deleting = entity_id;
+  }
+
+  _closeDelete() {
+    if (this._delBusy) return;
+    this._deleting = null;
+  }
+
+  async _confirmDelete() {
+    const entity_id = this._deleting;
+    if (!entity_id || this._delBusy) return;
+    this._delBusy = true;
+    try {
+      await this.hass.callWS({ type: `${WS}/delete_entity`, entity_id });
+      this._entities = this._entities.filter((x) => x.entity_id !== entity_id);
+      this._deleting = null;
+      this._toast(this._t.del_done);
+    } catch (err) {
+      this._toast(err.message || err.code || "Error");
+    }
+    this._delBusy = false;
+  }
+
   get _visible() {
     const q = this._q.toLowerCase().trim();
     return this._entities.filter((e) => {
@@ -316,21 +422,36 @@ class HassdnsAlexaPanel extends LitElement {
   }
 
   _renderCard(e, readonly) {
+    const t = this._t;
+    const ghost = e.cls === "orphan" || e.cls === "disabled";
+    const deletable = ["orphan", "unavailable", "disabled"].includes(e.cls);
+    const delTip = deletable ? t.del_entity
+      : e.cls === "no_registry" ? t.tip_blocked_noreg : t.tip_blocked_active;
+    const chip = e.cls === "orphan" ? t.cls_orphan
+      : e.cls === "unavailable" ? t.cls_unavailable
+      : e.cls === "disabled" ? t.cls_disabled : "";
     return html`
       <div class="entw">
-        <button class="ent ${e.exposed ? "on" : ""} ${readonly ? "ro" : ""}" data-eid=${e.entity_id}
+        <button class="ent ${e.exposed ? "on" : ""} ${readonly ? "ro" : ""} ${ghost ? "ghost" : ""}"
+          data-eid=${e.entity_id}
           @click=${this._toggle} title=${e.entity_id}>
           <ha-icon icon=${e.icon || DOMAIN_ICONS[e.domain] || "mdi:eye"}></ha-icon>
           <span class="n">${e.name}</span>
           <span class="d">${e.area || this._t.no_area}</span>
+          ${chip ? html`<span class="st ${e.cls}">${chip}</span>` : ""}
           ${e.alexa_name ? html`<span class="an">${e.alexa_name}</span>` : ""}
-          <span class="sw ${e.exposed ? "on" : ""}"></span>
+          ${!ghost ? html`<span class="sw ${e.exposed ? "on" : ""}"></span>` : ""}
         </button>
-        ${!readonly ? html`
-          <button class="ed" data-eid=${e.entity_id} title=${this._t.edit_alias}
+        ${!readonly && !ghost ? html`
+          <button class="ed" data-eid=${e.entity_id} title=${t.edit_alias}
             @click=${this._openEdit}>
             <ha-icon icon="mdi:pencil"></ha-icon>
           </button>` : ""}
+        <button class="del ${deletable ? "" : "dis"}" data-eid=${e.entity_id}
+          title=${delTip}
+          @click=${deletable ? this._openDelete : (ev) => ev.stopPropagation()}>
+          <ha-icon icon="mdi:delete-outline"></ha-icon>
+        </button>
       </div>`;
   }
 
@@ -448,6 +569,25 @@ class HassdnsAlexaPanel extends LitElement {
             </div>
           </div>` : ""}
 
+        ${this._deleting ? html`
+          <div class="mback" @click=${this._closeDelete}>
+            <div class="modal" @click=${(e) => e.stopPropagation()}>
+              <h2>${t.del_title}</h2>
+              ${(() => {
+                const ent = this._entities.find((x) => x.entity_id === this._deleting);
+                if (!ent) return "";
+                const body = ent.cls === "orphan" ? t.del_body_orphan
+                  : ent.cls === "disabled" ? t.del_body_disabled : t.del_body_unavailable;
+                return html`<p class="dbody ${ent.cls === "orphan" ? "" : "warn"}">${body(ent.name)}</p>`;
+              })()}
+              <div class="mrow">
+                <button class="mcancel" @click=${this._closeDelete}>${t.alias_cancel}</button>
+                <button class="mdel" ?disabled=${this._delBusy}
+                  @click=${this._confirmDelete}>${t.del_confirm}</button>
+              </div>
+            </div>
+          </div>` : ""}
+
         <div class="toast"></div>
       </div>
     `;
@@ -517,6 +657,25 @@ class HassdnsAlexaPanel extends LitElement {
     .ed ha-icon { --mdc-icon-size: 13px; }
     .an { font-size: 11px; color: var(--primary-color); font-weight: 500; opacity: .9;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .ent.ghost { opacity: .55; cursor: default; }
+    .ent.ghost:hover { border-color: var(--divider-color); }
+    .st { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+      border-radius: 6px; padding: 1px 7px; background: var(--divider-color);
+      color: var(--secondary-text-color); }
+    .st.unavailable { color: var(--warning-color, #b26a00); }
+    .del { position: absolute; bottom: 6px; right: 32px; width: 24px; height: 24px; border: none;
+      border-radius: 50%; background: transparent; cursor: pointer; padding: 0; opacity: .38;
+      color: var(--secondary-text-color); display: inline-flex; align-items: center; justify-content: center; }
+    .del:hover { opacity: 1; background: var(--divider-color); color: var(--error-color, #db4437); }
+    .del.dis { opacity: .13; cursor: not-allowed; }
+    .del.dis:hover { background: transparent; color: var(--secondary-text-color); }
+    .del ha-icon { --mdc-icon-size: 13px; }
+    .dbody { font-size: 13.5px; line-height: 1.55; margin: 0 0 16px; color: var(--primary-text-color); }
+    .dbody.warn { color: var(--warning-color, #b26a00); }
+    .mdel { border: none; border-radius: 9px; padding: 9px 18px; font-size: 14px;
+      cursor: pointer; font-family: inherit;
+      background: var(--error-color, #db4437); color: #fff; }
+    .mdel:disabled { opacity: .5; cursor: default; }
     .mback { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 20;
       display: flex; align-items: center; justify-content: center; padding: 20px; }
     .modal { background: var(--card-background-color); border: 1px solid var(--divider-color);

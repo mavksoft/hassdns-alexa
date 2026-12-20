@@ -37,6 +37,7 @@ from .const import (
     STORAGE_KEY,
     STORAGE_VERSION,
     SUPPORTED_DOMAINS,
+    WS_TYPE_DELETE_ENTITY,
     WS_TYPE_ENTITIES,
     WS_TYPE_GENERATE_TOKEN,
     WS_TYPE_LINK,
@@ -84,6 +85,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     websocket_api.async_register_command(hass, ws_link)
     websocket_api.async_register_command(hass, ws_generate_token)
     websocket_api.async_register_command(hass, ws_set_entity_config)
+    websocket_api.async_register_command(hass, ws_delete_entity)
 
     await hass.http.async_register_static_paths(
         [
@@ -194,11 +196,50 @@ def _is_supported(entity_id: str) -> bool:
     return entity_id.split(".", 1)[0] in SUPPORTED_DOMAINS
 
 
+# Cleanup classification (panel delete feature):
+#   orphan      — dead registry residue: restored placeholder or no state at
+#                 all while not disabled. Deleting is pure, safe cleanup.
+#   disabled    — user-disabled: no state by design. Deletable but warned:
+#                 if the device still exists the entity may come back enabled.
+#   unavailable — device exists but offline. Deletable but risky: when it
+#                 comes back the entity is re-created without customizations.
+#   active      — live entity: deletion blocked (it would just return).
+#   no_registry — state-only entity (YAML/manual): nothing to delete via API.
+def _classify(entry, state) -> str:
+    """Classify one entity for the cleanup feature."""
+    if entry is None:
+        return "no_registry"
+    if state is not None and state.attributes.get("restored"):
+        return "orphan"
+    if entry.disabled_by:
+        return "disabled"
+    if state is None:
+        return "orphan"
+    if state.state in ("unavailable", "unknown"):
+        return "unavailable"
+    return "active"
+
+
+def _area_of(entry, dev_reg, areas) -> str:
+    """Resolve the display area of a registry entry (entity or its device)."""
+    if entry is None:
+        return ""
+    area_id = entry.area_id
+    if not area_id and entry.device_id:
+        dev = dev_reg.async_get(entry.device_id)
+        area_id = dev.area_id if dev else None
+    return areas.get(area_id, "")
+
+
 @callback
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): WS_TYPE_ENTITIES})
 def ws_entities(hass, connection, msg):
-    """List entities with expose state, grouped by area."""
+    """List entities with expose state and cleanup classification.
+
+    Besides live states, registry entries without any state are included —
+    those are exactly the dead residue the panel cleanup exists for.
+    """
     cfg = _cfg(hass)
     if cfg is None or cfg.expose_store is None:
         connection.send_error(msg["id"], "not_loaded", "Integration not loaded")
@@ -209,26 +250,98 @@ def ws_entities(hass, connection, msg):
     areas = {a.id: a.name for a in area_reg.async_list_areas()}
     items = []
     ent_cfg = cfg.entity_config
+    seen: set[str] = set()
     for state in hass.states.async_all():
         eid = state.entity_id
         if not _is_supported(eid):
             continue
+        seen.add(eid)
         entry = ent_reg.async_get(eid)
-        area_id = entry.area_id if entry else None
-        if not area_id and entry and entry.device_id:
-            dev = dev_reg.async_get(entry.device_id)
-            area_id = dev.area_id if dev else None
         items.append({
             "entity_id": eid,
             "name": state.name,
             "domain": eid.split(".", 1)[0],
             "icon": state.attributes.get("icon", ""),
-            "area": areas.get(area_id, ""),
+            "area": _area_of(entry, dev_reg, areas),
             "exposed": bool(cfg.exposed.get(eid)),
             "alexa_name": (ent_cfg.get(eid) or {}).get("name", ""),
+            "cls": _classify(entry, state),
+        })
+    for entry in ent_reg.entities.values():
+        eid = entry.entity_id
+        if eid in seen or not _is_supported(eid):
+            continue
+        # Registry entry without a state machine state: orphaned residue or
+        # user-disabled. Both are listed so the panel can show them ghosted
+        # and offer deletion where it makes sense.
+        items.append({
+            "entity_id": eid,
+            "name": entry.name or entry.original_name or eid,
+            "domain": eid.split(".", 1)[0],
+            "icon": entry.icon or entry.original_icon or "",
+            "area": _area_of(entry, dev_reg, areas),
+            "exposed": bool(cfg.exposed.get(eid)),
+            "alexa_name": (ent_cfg.get(eid) or {}).get("name", ""),
+            "cls": "disabled" if entry.disabled_by else "orphan",
         })
     items.sort(key=lambda i: (i["area"], i["domain"], i["name"]))
     connection.send_result(msg["id"], {"entities": items})
+
+
+@callback
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): WS_TYPE_DELETE_ENTITY,
+        vol.Required("entity_id"): cv.entity_id,
+    }
+)
+def ws_delete_entity(hass, connection, msg):
+    """Delete one entity's registry entry — real cleanup inside Home Assistant.
+
+    Guardrails: only orphan / disabled / unavailable entities can be deleted.
+    Active entities are blocked (the integration would re-create them at once
+    or at the next reload, and the user would lose customizations for nothing).
+    Entities without a registry entry cannot be deleted over the API at all.
+    Store hygiene: the entity is unexposed and its Alexa alias dropped.
+    """
+    cfg = _cfg(hass)
+    if cfg is None or cfg.expose_store is None:
+        connection.send_error(msg["id"], "not_loaded", "Integration not loaded")
+        return
+    eid = msg["entity_id"]
+    ent_reg = er.async_get(hass)
+    entry = ent_reg.async_get(eid)
+    if entry is None:
+        connection.send_error(
+            msg["id"],
+            "no_registry",
+            "Entity has no registry entry — it is managed by YAML or its integration",
+        )
+        return
+    state = hass.states.get(eid)
+    if _classify(entry, state) == "active":
+        connection.send_error(
+            msg["id"],
+            "entity_active",
+            "Entity is active — deleting it would only lose its configuration",
+        )
+        return
+
+    ent_reg.async_remove(eid)
+    # A restored placeholder state is ours to collect as well; live states
+    # (unavailable but integration-provided) belong to their integration.
+    if state is not None and state.attributes.get("restored"):
+        hass.states.async_remove(eid)
+
+    if cfg.exposed.pop(eid, None) is not None:
+        hass.async_create_task(cfg.expose_store.async_save(cfg.exposed))
+    ent_cfg = cfg.entity_config
+    if eid in ent_cfg:
+        ent_cfg.pop(eid, None)
+        if store := cfg._runtime.get("entity_config_store"):
+            hass.async_create_task(store.async_save(ent_cfg))
+    connection.send_result(msg["id"], {"entity_id": eid, "deleted": True})
 
 
 @callback
