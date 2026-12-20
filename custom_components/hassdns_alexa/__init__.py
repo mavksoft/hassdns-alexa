@@ -196,28 +196,41 @@ def _is_supported(entity_id: str) -> bool:
     return entity_id.split(".", 1)[0] in SUPPORTED_DOMAINS
 
 
-# Cleanup classification (panel delete feature):
-#   orphan      — dead registry residue: restored placeholder or no state at
-#                 all while not disabled. Deleting is pure, safe cleanup.
-#   disabled    — user-disabled: no state by design. Deletable but warned:
-#                 if the device still exists the entity may come back enabled.
-#   unavailable — device exists but offline. Deletable but risky: when it
-#                 comes back the entity is re-created without customizations.
-#   active      — live entity: deletion blocked (it would just return).
+# Cleanup classification (panel delete feature). Hard lesson from production
+# data: a `restored` placeholder does NOT mean dead — offline wifi devices
+# wear it too (their integration only creates the entity object when the
+# device is seen at setup). The only certain death certificates are a
+# platform integration no longer loaded or a config entry that no longer
+# exists. Everything else not currently provided is a judgment call that
+# belongs to the user, and the panel copy must say exactly that.
+#   dead        — death certificate: platform integration not loaded or its
+#                 config entry gone. Cannot come back while that's true.
+#   dormant     — not provided right now (restored placeholder or no state)
+#                 but its integration is alive: historic residue OR a device
+#                 that is merely off. User judgment, honest copy.
+#   disabled    — user-disabled: no state by design.
+#   unavailable — integration still provides it, device offline/quiet.
+#   active      — live entity: deletion blocked.
 #   no_registry — state-only entity (YAML/manual): nothing to delete via API.
-def _classify(entry, state) -> str:
+def _classify(hass, entry, state) -> str:
     """Classify one entity for the cleanup feature."""
     if entry is None:
         return "no_registry"
-    if state is not None and state.attributes.get("restored"):
-        return "orphan"
+    restored = state is not None and state.attributes.get("restored")
+    if state is not None and not restored:
+        if state.state in ("unavailable", "unknown"):
+            return "unavailable"
+        return "active"
+    # From here the entity is not provided right now.
     if entry.disabled_by:
         return "disabled"
-    if state is None:
-        return "orphan"
-    if state.state in ("unavailable", "unknown"):
-        return "unavailable"
-    return "active"
+    if entry.platform and entry.platform not in hass.config.components:
+        return "dead"
+    if entry.config_entry_id and (
+        hass.config_entries.async_get_entry(entry.config_entry_id) is None
+    ):
+        return "dead"
+    return "dormant"
 
 
 def _area_of(entry, dev_reg, areas) -> str:
@@ -265,15 +278,15 @@ def ws_entities(hass, connection, msg):
             "area": _area_of(entry, dev_reg, areas),
             "exposed": bool(cfg.exposed.get(eid)),
             "alexa_name": (ent_cfg.get(eid) or {}).get("name", ""),
-            "cls": _classify(entry, state),
+            "cls": _classify(hass, entry, state),
         })
     for entry in ent_reg.entities.values():
         eid = entry.entity_id
         if eid in seen or not _is_supported(eid):
             continue
-        # Registry entry without a state machine state: orphaned residue or
-        # user-disabled. Both are listed so the panel can show them ghosted
-        # and offer deletion where it makes sense.
+        # Registry entry without a state machine state: dead residue,
+        # dormant or user-disabled. All are listed so the panel can show
+        # them ghosted and offer deletion where it makes sense.
         items.append({
             "entity_id": eid,
             "name": entry.name or entry.original_name or eid,
@@ -282,7 +295,7 @@ def ws_entities(hass, connection, msg):
             "area": _area_of(entry, dev_reg, areas),
             "exposed": bool(cfg.exposed.get(eid)),
             "alexa_name": (ent_cfg.get(eid) or {}).get("name", ""),
-            "cls": "disabled" if entry.disabled_by else "orphan",
+            "cls": _classify(hass, entry, None),
         })
     items.sort(key=lambda i: (i["area"], i["domain"], i["name"]))
     connection.send_result(msg["id"], {"entities": items})
@@ -299,7 +312,7 @@ def ws_entities(hass, connection, msg):
 def ws_delete_entity(hass, connection, msg):
     """Delete one entity's registry entry — real cleanup inside Home Assistant.
 
-    Guardrails: only orphan / disabled / unavailable entities can be deleted.
+    Guardrails: only dead / dormant / disabled / unavailable entities can be deleted.
     Active entities are blocked (the integration would re-create them at once
     or at the next reload, and the user would lose customizations for nothing).
     Entities without a registry entry cannot be deleted over the API at all.
@@ -320,7 +333,7 @@ def ws_delete_entity(hass, connection, msg):
         )
         return
     state = hass.states.get(eid)
-    if _classify(entry, state) == "active":
+    if _classify(hass, entry, state) == "active":
         connection.send_error(
             msg["id"],
             "entity_active",

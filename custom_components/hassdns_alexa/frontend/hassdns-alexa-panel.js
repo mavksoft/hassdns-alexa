@@ -639,14 +639,16 @@ var I18N = {
     alias_saved: "Guardado \u2014 di \xABAlexa, descubre dispositivos\xBB para aplicarlo",
     del_entity: "Borrar entidad de Home Assistant",
     del_title: "Borrar entidad",
-    del_body_orphan: (n5) => `\xAB${n5}\xBB ya no existe en ning\xFAn dispositivo \u2014 es un resto hist\xF3rico. Borrarla es limpieza pura: desaparece de Home Assistant.`,
+    del_body_dead: (n5) => `\xAB${n5}\xBB pertenece a una integraci\xF3n que ya no est\xE1 cargada en tu sistema \u2014 mientras sea as\xED, es imposible que vuelva. Borrarla es limpieza segura.`,
+    del_body_dormant: (n5) => `\xAB${n5}\xBB no la est\xE1 creando ninguna integraci\xF3n ahora mismo. Si es un resto hist\xF3rico (dispositivo que ya no tienes, duplicado viejo, helper eliminado), borrarla es limpieza. Pero si es un dispositivo simplemente apagado o sin cobertura, al volver reaparecer\xE1 de f\xE1brica \u2014 sin tu nombre, \xE1rea ni historial. B\xF3rrala solo cuando est\xE9s seguro de que ya no existe.`,
     del_body_unavailable: (n5) => `\xAB${n5}\xBB pertenece a un dispositivo que existe pero ahora no responde. Si la borras, cuando vuelva la entidad reaparecer\xE1 de f\xE1brica \u2014 sin tu nombre, \xE1rea ni historial. B\xF3rrala solo si el dispositivo se ha ido para siempre.`,
     del_body_disabled: (n5) => `\xAB${n5}\xBB est\xE1 deshabilitada. Si la borras y el dispositivo sigue existiendo, la entidad puede reaparecer activada y sin tu configuraci\xF3n.`,
     del_confirm: "Borrar definitivamente",
     del_done: "Entidad borrada de Home Assistant",
     tip_blocked_active: "Solo se pueden borrar entidades no disponibles u obsoletas",
     tip_blocked_noreg: "Sin entrada en el registro \u2014 se gestiona desde YAML o su integraci\xF3n",
-    cls_orphan: "obsoleta",
+    cls_dead: "muerta",
+    cls_dormant: "en espera",
     cls_unavailable: "no disponible",
     cls_disabled: "deshabilitada"
   },
@@ -677,14 +679,16 @@ var I18N = {
     alias_saved: 'Saved \u2014 say "Alexa, discover devices" to apply it',
     del_entity: "Delete entity from Home Assistant",
     del_title: "Delete entity",
-    del_body_orphan: (n5) => `"${n5}" no longer exists on any device \u2014 it's historic residue. Deleting it is pure cleanup: it disappears from Home Assistant.`,
+    del_body_dead: (n5) => `"${n5}" belongs to an integration that is no longer loaded in your system \u2014 while that's true, it cannot come back. Deleting it is safe cleanup.`,
+    del_body_dormant: (n5) => `"${n5}" is not being created by any integration right now. If it's historic residue (a device you no longer have, an old duplicate, a deleted helper), deleting it is cleanup. But if it's simply a device that's off or out of range, when it returns it will reappear factory-fresh \u2014 without your name, area or history. Delete only when you're sure it's gone.`,
     del_body_unavailable: (n5) => `"${n5}" belongs to a device that exists but is not responding right now. If you delete it, when it comes back the entity will be re-created factory-fresh \u2014 without your name, area or history. Only delete if the device is gone for good.`,
     del_body_disabled: (n5) => `"${n5}" is disabled. If you delete it and the device still exists, the entity may come back enabled and without your configuration.`,
     del_confirm: "Delete permanently",
     del_done: "Entity deleted from Home Assistant",
     tip_blocked_active: "Only unavailable or obsolete entities can be deleted",
     tip_blocked_noreg: "No registry entry \u2014 managed by YAML or its integration",
-    cls_orphan: "obsolete",
+    cls_dead: "dead",
+    cls_dormant: "dormant",
     cls_unavailable: "unavailable",
     cls_disabled: "disabled"
   },
@@ -715,14 +719,16 @@ var I18N = {
     alias_saved: 'Gespeichert \u2014 sage "Alexa, entdecke Ger\xE4te", um ihn zu \xFCbernehmen',
     del_entity: "Entit\xE4t aus Home Assistant l\xF6schen",
     del_title: "Entit\xE4t l\xF6schen",
-    del_body_orphan: (n5) => `\u201E${n5}" existiert an keinem Ger\xE4t mehr \u2014 ein historischer Rest. Das L\xF6schen ist reine Bereinigung: sie verschwindet aus Home Assistant.`,
+    del_body_dead: (n5) => `\u201E${n5}" geh\xF6rt zu einer Integration, die in deinem System nicht mehr geladen ist \u2014 solange das so ist, kann sie nicht zur\xFCckkehren. L\xF6schen ist sichere Bereinigung.`,
+    del_body_dormant: (n5) => `\u201E${n5}" wird gerade von keiner Integration erstellt. Wenn sie ein historischer Rest ist (Ger\xE4t nicht mehr vorhanden, altes Duplikat, gel\xF6schter Helfer), ist L\xF6schen Bereinigung. Ist sie aber nur ausgeschaltet oder ohne Reichweite, erscheint sie bei der R\xFCckkehr werkseitig neu \u2014 ohne deinen Namen, Bereich oder Verlauf. Nur l\xF6schen, wenn du sicher bist, dass es sie nicht mehr gibt.`,
     del_body_unavailable: (n5) => `\u201E${n5}" geh\xF6rt zu einem Ger\xE4t, das existiert, aber gerade nicht antwortet. Beim L\xF6schen wird die Entit\xE4t bei der R\xFCckkehr des Ger\xE4ts neu erstellt \u2014 ohne deinen Namen, Bereich oder Verlauf. Nur l\xF6schen, wenn das Ger\xE4t endg\xFCltig weg ist.`,
     del_body_disabled: (n5) => `\u201E${n5}" ist deaktiviert. Beim L\xF6schen kann die Entit\xE4t aktiviert und ohne deine Konfiguration wiederkehren, falls das Ger\xE4t noch existiert.`,
     del_confirm: "Endg\xFCltig l\xF6schen",
     del_done: "Entit\xE4t aus Home Assistant gel\xF6scht",
     tip_blocked_active: "Nur nicht verf\xFCgbare oder veraltete Entit\xE4ten k\xF6nnen gel\xF6scht werden",
     tip_blocked_noreg: "Kein Registereintrag \u2014 wird \xFCber YAML oder die Integration verwaltet",
-    cls_orphan: "veraltet",
+    cls_dead: "tot",
+    cls_dormant: "ruhend",
     cls_unavailable: "nicht verf\xFCgbar",
     cls_disabled: "deaktiviert"
   },
@@ -753,14 +759,16 @@ var I18N = {
     alias_saved: "Enregistr\xE9 \u2014 dis \xAB Alexa, d\xE9couvre mes appareils \xBB pour l'appliquer",
     del_entity: "Supprimer l'entit\xE9 de Home Assistant",
     del_title: "Supprimer l'entit\xE9",
-    del_body_orphan: (n5) => `\xAB ${n5} \xBB n'existe plus sur aucun appareil \u2014 c'est un reste historique. La supprimer est un nettoyage pur : elle dispara\xEEt de Home Assistant.`,
+    del_body_dead: (n5) => `\xAB ${n5} \xBB appartient \xE0 une int\xE9gration qui n'est plus charg\xE9e dans ton syst\xE8me \u2014 tant que c'est le cas, elle ne peut pas revenir. La supprimer est un nettoyage s\xFBr.`,
+    del_body_dormant: (n5) => `\xAB ${n5} \xBB n'est cr\xE9\xE9e par aucune int\xE9gration actuellement. Si c'est un reste historique (appareil que tu n'as plus, vieux doublon, helper supprim\xE9), la supprimer est un nettoyage. Mais si c'est un appareil simplement \xE9teint ou hors de port\xE9e, il r\xE9appara\xEEtra \xE0 z\xE9ro en revenant \u2014 sans ton nom, ta zone ni l'historique. Ne supprime que quand tu es s\xFBr qu'elle n'existe plus.`,
     del_body_unavailable: (n5) => `\xAB ${n5} \xBB appartient \xE0 un appareil qui existe mais ne r\xE9pond pas actuellement. Si tu la supprimes, l'entit\xE9 sera recr\xE9\xE9e \xE0 z\xE9ro au retour de l'appareil \u2014 sans ton nom, ta zone ni l'historique. Ne supprime que si l'appareil est parti pour de bon.`,
     del_body_disabled: (n5) => `\xAB ${n5} \xBB est d\xE9sactiv\xE9e. Si tu la supprimes et que l'appareil existe encore, l'entit\xE9 peut revenir activ\xE9e et sans ta configuration.`,
     del_confirm: "Supprimer d\xE9finitivement",
     del_done: "Entit\xE9 supprim\xE9e de Home Assistant",
     tip_blocked_active: "Seules les entit\xE9s indisponibles ou obsol\xE8tes peuvent \xEAtre supprim\xE9es",
     tip_blocked_noreg: "Pas d'entr\xE9e au registre \u2014 g\xE9r\xE9e par YAML ou son int\xE9gration",
-    cls_orphan: "obsol\xE8te",
+    cls_dead: "morte",
+    cls_dormant: "en attente",
     cls_unavailable: "indisponible",
     cls_disabled: "d\xE9sactiv\xE9e"
   },
@@ -791,14 +799,16 @@ var I18N = {
     alias_saved: "Salvato \u2014 di' \xABAlexa, rileva dispositivi\xBB per applicarlo",
     del_entity: "Elimina entit\xE0 da Home Assistant",
     del_title: "Elimina entit\xE0",
-    del_body_orphan: (n5) => `\xAB${n5}\xBB non esiste pi\xF9 su nessun dispositivo \u2014 \xE8 un residuo storico. Eliminarla \xE8 pulizia pura: sparisce da Home Assistant.`,
+    del_body_dead: (n5) => `\xAB${n5}\xBB appartiene a un'integrazione non pi\xF9 caricata nel tuo sistema \u2014 finch\xE9 \xE8 cos\xEC, non pu\xF2 tornare. Eliminarla \xE8 pulizia sicura.`,
+    del_body_dormant: (n5) => `\xAB${n5}\xBB non \xE8 creata da nessuna integrazione in questo momento. Se \xE8 un residuo storico (dispositivo che non hai pi\xF9, vecchio duplicato, helper eliminato), eliminarla \xE8 pulizia. Ma se \xE8 un dispositivo semplicemente spento o fuori copertura, al ritorno riapparir\xE0 di fabbrica \u2014 senza nome, area n\xE9 storico. Eliminala solo quando sei sicuro che non esista pi\xF9.`,
     del_body_unavailable: (n5) => `\xAB${n5}\xBB appartiene a un dispositivo che esiste ma ora non risponde. Se la elimini, quando torner\xE0 l'entit\xE0 verr\xE0 ricreata da zero \u2014 senza nome, area n\xE9 storico. Eliminala solo se il dispositivo se n'\xE8 andato per sempre.`,
     del_body_disabled: (n5) => `\xAB${n5}\xBB \xE8 disabilitata. Se la elimini e il dispositivo esiste ancora, l'entit\xE0 pu\xF2 tornare abilitata e senza la tua configurazione.`,
     del_confirm: "Elimina definitivamente",
     del_done: "Entit\xE0 eliminata da Home Assistant",
     tip_blocked_active: "Si possono eliminare solo entit\xE0 non disponibili o obsolete",
     tip_blocked_noreg: "Nessuna voce nel registro \u2014 gestita da YAML o dalla sua integrazione",
-    cls_orphan: "obsoleta",
+    cls_dead: "morta",
+    cls_dormant: "in attesa",
     cls_unavailable: "non disponibile",
     cls_disabled: "disabilitata"
   },
@@ -829,14 +839,16 @@ var I18N = {
     alias_saved: "Guardado \u2014 diz \xABAlexa, descobre dispositivos\xBB para aplicar",
     del_entity: "Eliminar entidade do Home Assistant",
     del_title: "Eliminar entidade",
-    del_body_orphan: (n5) => `\xAB${n5}\xBB j\xE1 n\xE3o existe em nenhum dispositivo \u2014 \xE9 um resto hist\xF3rico. Eliminar \xE9 limpeza pura: desaparece do Home Assistant.`,
+    del_body_dead: (n5) => `\xAB${n5}\xBB pertence a uma integra\xE7\xE3o que j\xE1 n\xE3o est\xE1 carregada no teu sistema \u2014 enquanto for assim, \xE9 imposs\xEDvel que volte. Eliminar \xE9 limpeza segura.`,
+    del_body_dormant: (n5) => `\xAB${n5}\xBB n\xE3o est\xE1 a ser criada por nenhuma integra\xE7\xE3o neste momento. Se for um resto hist\xF3rico (dispositivo que j\xE1 n\xE3o tens, duplicado velho, helper eliminado), eliminar \xE9 limpeza. Mas se for um dispositivo simplesmente desligado ou sem cobertura, ao voltar reaparecer\xE1 de f\xE1brica \u2014 sem o teu nome, \xE1rea nem hist\xF3rico. Elimina s\xF3 quando tiveres a certeza de que j\xE1 n\xE3o existe.`,
     del_body_unavailable: (n5) => `\xAB${n5}\xBB pertence a um dispositivo que existe mas n\xE3o responde agora. Se a eliminares, quando voltar a entidade ser\xE1 recriada de f\xE1brica \u2014 sem o teu nome, \xE1rea nem hist\xF3rico. Elimina s\xF3 se o dispositivo se foi para sempre.`,
     del_body_disabled: (n5) => `\xAB${n5}\xBB est\xE1 desativada. Se a eliminares e o dispositivo ainda existir, a entidade pode voltar ativada e sem a tua configura\xE7\xE3o.`,
     del_confirm: "Eliminar definitivamente",
     del_done: "Entidade eliminada do Home Assistant",
     tip_blocked_active: "S\xF3 se podem eliminar entidades indispon\xEDveis ou obsoletas",
     tip_blocked_noreg: "Sem entrada no registo \u2014 gerida por YAML ou pela sua integra\xE7\xE3o",
-    cls_orphan: "obsoleta",
+    cls_dead: "morta",
+    cls_dormant: "em espera",
     cls_unavailable: "indispon\xEDvel",
     cls_disabled: "desativada"
   }
@@ -890,7 +902,7 @@ var HassdnsAlexaPanel = class extends s4 {
     const entity_id = e4.currentTarget.dataset.eid;
     const ent = this._entities.find((x2) => x2.entity_id === entity_id);
     if (!ent) return;
-    if (ent.cls === "orphan" || ent.cls === "disabled") return;
+    if (["dead", "dormant", "disabled"].includes(ent.cls)) return;
     const expose = !ent.exposed;
     try {
       await this.hass.callWS({ type: `${WS}/set_expose`, entity_id, expose });
@@ -1018,10 +1030,10 @@ var HassdnsAlexaPanel = class extends s4 {
   }
   _renderCard(e4, readonly) {
     const t3 = this._t;
-    const ghost = e4.cls === "orphan" || e4.cls === "disabled";
-    const deletable = ["orphan", "unavailable", "disabled"].includes(e4.cls);
+    const ghost = ["dead", "dormant", "disabled"].includes(e4.cls);
+    const deletable = ["dead", "dormant", "unavailable", "disabled"].includes(e4.cls);
     const delTip = deletable ? t3.del_entity : e4.cls === "no_registry" ? t3.tip_blocked_noreg : t3.tip_blocked_active;
-    const chip = e4.cls === "orphan" ? t3.cls_orphan : e4.cls === "unavailable" ? t3.cls_unavailable : e4.cls === "disabled" ? t3.cls_disabled : "";
+    const chip = e4.cls === "dead" ? t3.cls_dead : e4.cls === "dormant" ? t3.cls_dormant : e4.cls === "unavailable" ? t3.cls_unavailable : e4.cls === "disabled" ? t3.cls_disabled : "";
     return x`
       <div class="entw">
         <button class="ent ${e4.exposed ? "on" : ""} ${readonly ? "ro" : ""} ${ghost ? "ghost" : ""}"
@@ -1162,8 +1174,8 @@ var HassdnsAlexaPanel = class extends s4 {
               ${(() => {
       const ent = this._entities.find((x2) => x2.entity_id === this._deleting);
       if (!ent) return "";
-      const body = ent.cls === "orphan" ? t3.del_body_orphan : ent.cls === "disabled" ? t3.del_body_disabled : t3.del_body_unavailable;
-      return x`<p class="dbody ${ent.cls === "orphan" ? "" : "warn"}">${body(ent.name)}</p>`;
+      const body = ent.cls === "dead" ? t3.del_body_dead : ent.cls === "dormant" ? t3.del_body_dormant : ent.cls === "disabled" ? t3.del_body_disabled : t3.del_body_unavailable;
+      return x`<p class="dbody ${ent.cls === "dead" ? "" : "warn"}">${body(ent.name)}</p>`;
     })()}
               <div class="mrow">
                 <button class="mcancel" @click=${this._closeDelete}>${t3.alias_cancel}</button>
