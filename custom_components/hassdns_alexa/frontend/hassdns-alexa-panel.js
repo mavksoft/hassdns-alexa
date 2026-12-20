@@ -630,7 +630,13 @@ var I18N = {
     link_step1: "En la app Alexa, activa la skill \xABHassDNS Alexa\xBB e inicia sesi\xF3n.",
     link_step2_pre: "Abre",
     link_step2_post: "y pega estos datos:",
-    token_created: "Token de vinculaci\xF3n creado"
+    token_created: "Token de vinculaci\xF3n creado",
+    edit_alias: "Editar nombre para Alexa",
+    alias_title: "Nombre para Alexa",
+    alias_hint: "Es el nombre que Alexa escuchar\xE1. Corto y f\xE1cil de decir funciona mejor. D\xE9jalo vac\xEDo para usar el nombre de la entidad. Tras guardar, di \xABAlexa, descubre dispositivos\xBB para aplicarlo.",
+    alias_save: "Guardar",
+    alias_cancel: "Cancelar",
+    alias_saved: "Guardado \u2014 di \xABAlexa, descubre dispositivos\xBB para aplicarlo"
   },
   en: {
     of_exposed: (x2, y2) => `${x2} of ${y2} entities exposed`,
@@ -650,7 +656,13 @@ var I18N = {
     link_step1: "In the Alexa app, enable the \xABHassDNS Alexa\xBB skill and sign in.",
     link_step2_pre: "Open",
     link_step2_post: "and paste:",
-    token_created: "Link token created"
+    token_created: "Link token created",
+    edit_alias: "Edit Alexa name",
+    alias_title: "Name for Alexa",
+    alias_hint: 'This is the name Alexa will listen for. Short and easy to say works best. Leave it empty to use the entity name. After saving, say "Alexa, discover devices" to apply it.',
+    alias_save: "Save",
+    alias_cancel: "Cancel",
+    alias_saved: 'Saved \u2014 say "Alexa, discover devices" to apply it'
   },
   de: {
     of_exposed: (x2, y2) => `${x2} von ${y2} Entit\xE4ten freigegeben`,
@@ -670,7 +682,13 @@ var I18N = {
     link_step1: "Aktiviere in der Alexa-App den Skill \xABHassDNS Alexa\xBB und melde dich an.",
     link_step2_pre: "\xD6ffne",
     link_step2_post: "und f\xFCge diese Daten ein:",
-    token_created: "Verkn\xFCpfungstoken erzeugt"
+    token_created: "Verkn\xFCpfungstoken erzeugt",
+    edit_alias: "Alexa-Namen bearbeiten",
+    alias_title: "Name f\xFCr Alexa",
+    alias_hint: 'Das ist der Name, auf den Alexa h\xF6rt. Kurz und gut sprechbar funktioniert am besten. Leer lassen, um den Entit\xE4tsnamen zu nutzen. Sage danach "Alexa, entdecke Ger\xE4te", um ihn zu \xFCbernehmen.',
+    alias_save: "Speichern",
+    alias_cancel: "Abbrechen",
+    alias_saved: 'Gespeichert \u2014 sage "Alexa, entdecke Ger\xE4te", um ihn zu \xFCbernehmen'
   },
   fr: {
     of_exposed: (x2, y2) => `${x2} entit\xE9s expos\xE9es sur ${y2}`,
@@ -690,7 +708,13 @@ var I18N = {
     link_step1: "Dans l'app Alexa, active la skill \xABHassDNS Alexa\xBB et connecte-toi.",
     link_step2_pre: "Ouvre",
     link_step2_post: "et colle ces donn\xE9es :",
-    token_created: "Token de liaison cr\xE9\xE9"
+    token_created: "Token de liaison cr\xE9\xE9",
+    edit_alias: "Modifier le nom pour Alexa",
+    alias_title: "Nom pour Alexa",
+    alias_hint: "C'est le nom qu'Alexa \xE9coutera. Court et facile \xE0 dire, c'est mieux. Laisse vide pour utiliser le nom de l'entit\xE9. Dis ensuite \xAB Alexa, d\xE9couvre mes appareils \xBB pour l'appliquer.",
+    alias_save: "Enregistrer",
+    alias_cancel: "Annuler",
+    alias_saved: "Enregistr\xE9 \u2014 dis \xAB Alexa, d\xE9couvre mes appareils \xBB pour l'appliquer"
   },
   it: {
     of_exposed: (x2, y2) => `${x2} di ${y2} entit\xE0 esposte`,
@@ -710,7 +734,13 @@ var I18N = {
     link_step1: "Nell'app Alexa, attiva la skill \xABHassDNS Alexa\xBB e accedi.",
     link_step2_pre: "Apri",
     link_step2_post: "e incolla questi dati:",
-    token_created: "Token di collegamento creato"
+    token_created: "Token di collegamento creato",
+    edit_alias: "Modifica nome per Alexa",
+    alias_title: "Nome per Alexa",
+    alias_hint: "\xC8 il nome che Alexa ascolter\xE0. Corto e facile da dire funziona meglio. Lascialo vuoto per usare il nome dell'entit\xE0. Poi di' \xABAlexa, rileva dispositivi\xBB per applicarlo.",
+    alias_save: "Salva",
+    alias_cancel: "Annulla",
+    alias_saved: "Salvato \u2014 di' \xABAlexa, rileva dispositivi\xBB per applicarlo"
   },
   pt: {
     of_exposed: (x2, y2) => `${x2} de ${y2} entidades expostas`,
@@ -730,7 +760,13 @@ var I18N = {
     link_step1: "Na app Alexa, ativa a skill \xABHassDNS Alexa\xBB e inicia sess\xE3o.",
     link_step2_pre: "Abre",
     link_step2_post: "e cola estes dados:",
-    token_created: "Token de liga\xE7\xE3o criado"
+    token_created: "Token de liga\xE7\xE3o criado",
+    edit_alias: "Editar nome para o Alexa",
+    alias_title: "Nome para o Alexa",
+    alias_hint: "\xC9 o nome que o Alexa vai ouvir. Curto e f\xE1cil de dizer funciona melhor. Deixa vazio para usar o nome da entidade. Depois diz \xABAlexa, descobre dispositivos\xBB para aplicar.",
+    alias_save: "Guardar",
+    alias_cancel: "Cancelar",
+    alias_saved: "Guardado \u2014 diz \xABAlexa, descobre dispositivos\xBB para aplicar"
   }
 };
 var HassdnsAlexaPanel = class extends s4 {
@@ -743,7 +779,9 @@ var HassdnsAlexaPanel = class extends s4 {
     _area: { state: true },
     _showHelp: { state: true },
     _openRO: { state: true },
-    _busy: { state: true }
+    _busy: { state: true },
+    _editing: { state: true },
+    _editValue: { state: true }
   };
   constructor() {
     super();
@@ -753,6 +791,8 @@ var HassdnsAlexaPanel = class extends s4 {
     this._area = "";
     this._showHelp = false;
     this._openRO = {};
+    this._editing = null;
+    this._editValue = "";
   }
   get _t() {
     const lang = (this.hass && this.hass.language || "en").slice(0, 2);
@@ -799,6 +839,40 @@ var HassdnsAlexaPanel = class extends s4 {
     navigator.clipboard.writeText(e4.currentTarget.dataset.text);
     this._toast(this._t.copied);
   }
+  _openEdit(e4) {
+    e4.stopPropagation();
+    const entity_id = e4.currentTarget.dataset.eid;
+    const ent = this._entities.find((x2) => x2.entity_id === entity_id);
+    if (!ent) return;
+    this._editing = entity_id;
+    this._editValue = ent.alexa_name || "";
+    this.updateComplete.then(() => {
+      const inp = this.shadowRoot.querySelector(".aminp");
+      if (inp) inp.focus();
+    });
+  }
+  _closeEdit() {
+    this._editing = null;
+  }
+  _editKey(e4) {
+    if (e4.key === "Enter") this._saveAlias();
+    if (e4.key === "Escape") this._closeEdit();
+  }
+  async _saveAlias() {
+    const entity_id = this._editing;
+    if (!entity_id) return;
+    const ent = this._entities.find((x2) => x2.entity_id === entity_id);
+    const name = this._editValue.trim();
+    try {
+      await this.hass.callWS({ type: `${WS}/set_entity_config`, entity_id, name });
+      if (ent) ent.alexa_name = name;
+      this._editing = null;
+      this._toast(this._t.alias_saved);
+      this.requestUpdate();
+    } catch (err) {
+      this._toast(err.message || err.code || "Error");
+    }
+  }
   _toast(text) {
     const el = this.shadowRoot.querySelector(".toast");
     el.textContent = text;
@@ -843,13 +917,21 @@ var HassdnsAlexaPanel = class extends s4 {
   }
   _renderCard(e4, readonly) {
     return x`
-      <button class="ent ${e4.exposed ? "on" : ""} ${readonly ? "ro" : ""}" data-eid=${e4.entity_id}
-        @click=${this._toggle} title=${e4.entity_id}>
-        <ha-icon icon=${e4.icon || DOMAIN_ICONS[e4.domain] || "mdi:eye"}></ha-icon>
-        <span class="n">${e4.name}</span>
-        <span class="d">${e4.area || this._t.no_area}</span>
-        <span class="sw ${e4.exposed ? "on" : ""}"></span>
-      </button>`;
+      <div class="entw">
+        <button class="ent ${e4.exposed ? "on" : ""} ${readonly ? "ro" : ""}" data-eid=${e4.entity_id}
+          @click=${this._toggle} title=${e4.entity_id}>
+          <ha-icon icon=${e4.icon || DOMAIN_ICONS[e4.domain] || "mdi:eye"}></ha-icon>
+          <span class="n">${e4.name}</span>
+          <span class="d">${e4.area || this._t.no_area}</span>
+          ${e4.alexa_name ? x`<span class="an">${e4.alexa_name}</span>` : ""}
+          <span class="sw ${e4.exposed ? "on" : ""}"></span>
+        </button>
+        ${!readonly ? x`
+          <button class="ed" data-eid=${e4.entity_id} title=${this._t.edit_alias}
+            @click=${this._openEdit}>
+            <ha-icon icon="mdi:pencil"></ha-icon>
+          </button>` : ""}
+      </div>`;
   }
   render() {
     const t3 = this._t;
@@ -940,6 +1022,26 @@ var HassdnsAlexaPanel = class extends s4 {
     )}
 
         ${!voiceGroups.length && !roGroups.length ? x`<p class="empty">${t3.empty}</p>` : ""}
+
+        ${this._editing ? x`
+          <div class="mback" @click=${this._closeEdit}>
+            <div class="modal" @click=${(e4) => e4.stopPropagation()}>
+              <h2>${t3.alias_title}</h2>
+              ${(() => {
+      const ent = this._entities.find((x2) => x2.entity_id === this._editing);
+      return x`<input class="aminp" type="text" .value=${this._editValue}
+                  placeholder=${ent ? ent.name : ""}
+                  @input=${(e4) => this._editValue = e4.target.value}
+                  @keydown=${this._editKey} />`;
+    })()}
+              <p class="ahint">${t3.alias_hint}</p>
+              <div class="mrow">
+                <button class="mcancel" @click=${this._closeEdit}>${t3.alias_cancel}</button>
+                <button class="msave" @click=${this._saveAlias}>${t3.alias_save}</button>
+              </div>
+            </div>
+          </div>` : ""}
+
         <div class="toast"></div>
       </div>
     `;
@@ -999,6 +1101,34 @@ var HassdnsAlexaPanel = class extends s4 {
       border-radius: 50%; background: var(--card-background-color); transition: transform .15s; }
     .sw.on { background: var(--primary-color); }
     .sw.on::after { transform: translateX(11px); }
+    .entw { position: relative; display: flex; }
+    .entw .ent { flex: 1; width: 100%; }
+    .ed { position: absolute; bottom: 6px; right: 6px; width: 24px; height: 24px; border: none;
+      border-radius: 50%; background: transparent; cursor: pointer; padding: 0; opacity: .38;
+      color: var(--secondary-text-color); display: inline-flex; align-items: center; justify-content: center; }
+    .ed:hover { opacity: 1; background: var(--divider-color); color: var(--primary-color); }
+    .ed ha-icon { --mdc-icon-size: 13px; }
+    .an { font-size: 11px; color: var(--primary-color); font-weight: 500; opacity: .9;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .mback { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 20;
+      display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal { background: var(--card-background-color); border: 1px solid var(--divider-color);
+      border-radius: 14px; padding: 22px 22px 18px; width: 420px; max-width: 100%;
+      box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+    .modal h2 { font-size: 17px; font-weight: 600; margin: 0 0 14px; }
+    .aminp { width: 100%; box-sizing: border-box; border: 1px solid var(--divider-color);
+      border-radius: 10px; background: var(--secondary-background-color, rgba(0,0,0,.1));
+      color: var(--primary-text-color); font-size: 15px; font-family: inherit;
+      padding: 11px 13px; outline: none; }
+    .aminp:focus { border-color: var(--primary-color); }
+    .ahint { font-size: 12.5px; color: var(--secondary-text-color); line-height: 1.5; margin: 12px 0 16px; }
+    .mrow { display: flex; justify-content: flex-end; gap: 10px; }
+    .msave, .mcancel { border: none; border-radius: 9px; padding: 9px 18px; font-size: 14px;
+      cursor: pointer; font-family: inherit; }
+    .msave { background: var(--primary-color); color: var(--text-primary-color, #fff); }
+    .mcancel { background: transparent; color: var(--secondary-text-color);
+      border: 1px solid var(--divider-color); }
+    .mcancel:hover { color: var(--primary-text-color); }
     .empty { color: var(--secondary-text-color); text-align: center; padding: 40px 0; }
     .linkbox { border: 1px solid var(--divider-color); border-radius: 12px; padding: 16px 18px;
       margin-bottom: 20px; background: var(--card-background-color); }

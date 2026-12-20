@@ -15,10 +15,13 @@ DEFAULT_LOCALE = "en-US"
 
 STORAGE_KEY = f"{DOMAIN}.expose"
 STORAGE_VERSION = 1
+ENTITY_CFG_STORAGE_KEY = f"{DOMAIN}.entity_config"
 
 PANEL_URL_PATH = "hassdns-alexa"
 PANEL_TITLE = "Alexa"
-PANEL_ICON = "mdi:amazon-alexa"
+# mdi:amazon-alexa no existe en MDI v7 (marca eliminada) — el sidebar salía
+# vacío en HA modernos. account-voice es lo más afín disponible.
+PANEL_ICON = "mdi:account-voice"
 
 DATA_CONFIG = "config"
 
@@ -26,6 +29,7 @@ WS_TYPE_ENTITIES = f"{DOMAIN}/entities"
 WS_TYPE_SET_EXPOSE = f"{DOMAIN}/set_expose"
 WS_TYPE_LINK = f"{DOMAIN}/link"
 WS_TYPE_GENERATE_TOKEN = f"{DOMAIN}/generate_token"
+WS_TYPE_SET_ENTITY_CONFIG = f"{DOMAIN}/set_entity_config"
 
 # Domains the Alexa Smart Home API understands
 SUPPORTED_DOMAINS = {

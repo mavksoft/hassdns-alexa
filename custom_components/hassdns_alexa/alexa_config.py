@@ -93,8 +93,12 @@ class HassdnsAlexaConfig(AbstractConfig):
 
     @property
     def entity_config(self) -> dict:
-        """No per-entity overrides."""
-        return {}
+        """Per-entity Alexa overrides (voice names) from the panel.
+
+        The core serializer already honors entity_config[entity_id]["name"]
+        as the friendlyName Alexa speaks — the panel writes them here.
+        """
+        return self._runtime.get("entity_config", {})
 
     @property
     def locale(self) -> str:

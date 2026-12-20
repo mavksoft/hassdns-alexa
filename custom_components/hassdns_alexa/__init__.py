@@ -30,6 +30,7 @@ from .const import (
     CONF_LINK_USER_ID,
     DATA_CONFIG,
     DOMAIN,
+    ENTITY_CFG_STORAGE_KEY,
     PANEL_ICON,
     PANEL_TITLE,
     PANEL_URL_PATH,
@@ -39,6 +40,7 @@ from .const import (
     WS_TYPE_ENTITIES,
     WS_TYPE_GENERATE_TOKEN,
     WS_TYPE_LINK,
+    WS_TYPE_SET_ENTITY_CONFIG,
     WS_TYPE_SET_EXPOSE,
 )
 
@@ -81,6 +83,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     websocket_api.async_register_command(hass, ws_set_expose)
     websocket_api.async_register_command(hass, ws_link)
     websocket_api.async_register_command(hass, ws_generate_token)
+    websocket_api.async_register_command(hass, ws_set_entity_config)
 
     await hass.http.async_register_static_paths(
         [
@@ -107,9 +110,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass, STORAGE_VERSION, f"{STORAGE_KEY}.{entry.entry_id}"
     )
     exposed: dict[str, bool] = (await expose_store.async_load()) or {}
+    entity_cfg_store = storage.Store(
+        hass, STORAGE_VERSION, f"{ENTITY_CFG_STORAGE_KEY}.{entry.entry_id}"
+    )
+    entity_config: dict[str, dict] = (await entity_cfg_store.async_load()) or {}
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {
         "exposed": exposed,
         "expose_store": expose_store,
+        "entity_config": entity_config,
+        "entity_config_store": entity_cfg_store,
     }
 
     cfg: HassdnsAlexaConfig = hass.data[DOMAIN][DATA_CONFIG]
@@ -155,6 +164,9 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await storage.Store(
         hass, STORAGE_VERSION, f"{STORAGE_KEY}.{entry.entry_id}"
     ).async_remove()
+    await storage.Store(
+        hass, STORAGE_VERSION, f"{ENTITY_CFG_STORAGE_KEY}.{entry.entry_id}"
+    ).async_remove()
 
 
 def _cfg(hass: HomeAssistant) -> HassdnsAlexaConfig | None:
@@ -196,6 +208,7 @@ def ws_entities(hass, connection, msg):
     area_reg = ar.async_get(hass)
     areas = {a.id: a.name for a in area_reg.async_list_areas()}
     items = []
+    ent_cfg = cfg.entity_config
     for state in hass.states.async_all():
         eid = state.entity_id
         if not _is_supported(eid):
@@ -212,6 +225,7 @@ def ws_entities(hass, connection, msg):
             "icon": state.attributes.get("icon", ""),
             "area": areas.get(area_id, ""),
             "exposed": bool(cfg.exposed.get(eid)),
+            "alexa_name": (ent_cfg.get(eid) or {}).get("name", ""),
         })
     items.sort(key=lambda i: (i["area"], i["domain"], i["name"]))
     connection.send_result(msg["id"], {"entities": items})
@@ -239,6 +253,41 @@ def ws_set_expose(hass, connection, msg):
         cfg.exposed.pop(eid, None)
     hass.async_create_task(cfg.expose_store.async_save(cfg.exposed))
     connection.send_result(msg["id"], {"entity_id": eid, "exposed": bool(cfg.exposed.get(eid))})
+
+
+@callback
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): WS_TYPE_SET_ENTITY_CONFIG,
+        vol.Required("entity_id"): cv.entity_id,
+        vol.Optional("name", default=""): str,
+    }
+)
+def ws_set_entity_config(hass, connection, msg):
+    """Set or clear the Alexa voice name (alias) of one entity.
+
+    Empty name removes the override. The serializer picks it up through
+    HassdnsAlexaConfig.entity_config — Amazon sees it as friendlyName on
+    the next discovery.
+    """
+    cfg = _cfg(hass)
+    if cfg is None or cfg.expose_store is None:
+        connection.send_error(msg["id"], "not_loaded", "Integration not loaded")
+        return
+    eid = msg["entity_id"]
+    name = " ".join(msg["name"].split())[:128]
+    ent_cfg = cfg._runtime.get("entity_config")
+    store = cfg._runtime.get("entity_config_store")
+    if ent_cfg is None or store is None:
+        connection.send_error(msg["id"], "not_loaded", "Integration not loaded")
+        return
+    if name:
+        ent_cfg[eid] = {**ent_cfg.get(eid, {}), "name": name}
+    else:
+        ent_cfg.pop(eid, None)
+    hass.async_create_task(store.async_save(ent_cfg))
+    connection.send_result(msg["id"], {"entity_id": eid, "alexa_name": name})
 
 
 @callback
